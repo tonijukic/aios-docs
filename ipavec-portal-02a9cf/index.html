@@ -7,18 +7,19 @@
 <title>Ipavec pacientski portal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600&family=Arimo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: nevtralen "predstavitveni" okvir (zavihki) + trije samostojni vizualni svetovi portala (A wizard, B pogovor, C dokument); stran je namenoma svetla */
+/* Predstavitveni okvir (zavihki) + trije vizualni svetovi portala. Vsi trije v barvi Fizioterapije Ipavec (#007A7F iz Matejevih dokumentov). */
 :root{
-  --hub-bg:#eceef1; --hub-ink:#1c2430; --hub-muted:#5b6573; --hub-line:#d9dde3; --hub-card:#ffffff; --hub-dark:#1c2430;
+  --hub-bg:#eceef1; --hub-ink:#1c2430; --hub-muted:#5b6573; --hub-line:#d9dde3; --hub-card:#ffffff; --hub-dark:#16302f;
   --ok:#147a4b; --okbg:#e3f3ea; --warn:#8a5a0b; --warnbg:#fbf0db; --bad:#a8322a; --badbg:#f9e6e4;
+  --brand:#007A7F; --brand-deep:#005457; --brand-tint:#E7F6F6; --brand-mist:#F4F8F8; --amber:#8A5A00; --amber-bg:#FFF8E8;
   /* A - Mirna ordinacija */
-  --a-bg:#eef8fa; --a-card:#ffffff; --a-ink:#123b4a; --a-muted:#4d6470; --a-pri:#0e7490; --a-pri-ink:#ffffff; --a-soft:#d7f0f5; --a-line:#c9e3ea; --a-go:#047857;
+  --a-bg:#f2f7f7; --a-card:#ffffff; --a-ink:#12363a; --a-muted:#4c6567; --a-pri:#007A7F; --a-soft:#e1f1f1; --a-line:#cfe2e2; --a-go:#0f7a4f; --a-da:#a14e00;
   /* B - Pogovor */
-  --b-bg:#f1f3ec; --b-bot:#ffffff; --b-me:#2f5d4a; --b-me-ink:#ffffff; --b-ink:#1f2a22; --b-muted:#5f6b60; --b-line:#dde3d6; --b-acc:#2f5d4a; --b-soft:#e3ece2;
-  /* C - Digitalni dokument */
-  --c-desk:#e4e8ef; --c-paper:#ffffff; --c-ink:#1f2937; --c-muted:#5b6474; --c-line:#e2e6ec; --c-navy:#1e3a8a; --c-tab:#facc15; --c-tab-ink:#3b2f00;
+  --b-bg:#f3f0ea; --b-bot:#ffffff; --b-me:#005457; --b-ink:#1e2b2b; --b-muted:#5d6966; --b-line:#e2ddd3; --b-acc:#005457; --b-soft:#e8e3d9;
+  /* C - Dokument (zrcali Matejev Word) */
+  --c-desk:#e3e8e8; --c-paper:#ffffff; --c-ink:#1f2a2b; --c-muted:#5c6869; --c-line:#dbe4e4; --c-teal:#007A7F; --c-tint:#E7F6F6; --c-mist:#F4F8F8; --c-tab:#facc15; --c-tab-ink:#3b2f00;
   --f-hub:"Inter",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -32,173 +33,209 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* ===== HUB ===== */
 .hub-top{background:var(--hub-dark);color:#fff;padding-block:20px 0}
-.hub-top .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c3}
+.hub-top .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9cc7c6}
 .hub-top h1{font:700 23px/1.25 var(--f-hub);margin:4px 0 4px;text-wrap:balance}
-.hub-top p{margin:0;color:#c5cfdb;font-size:14px;max-width:70ch}
+.hub-top p{margin:0;color:#c7d6d5;font-size:14px;max-width:78ch}
 .hub-tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
-.hub-tabs a{color:#c5cfdb;text-decoration:none;padding:11px 16px;border-radius:10px 10px 0 0;font-weight:600;font-size:14px;white-space:nowrap}
+.hub-tabs a{color:#c7d6d5;text-decoration:none;padding:11px 16px;border-radius:10px 10px 0 0;font-weight:600;font-size:14px;white-space:nowrap}
 .hub-tabs a.on{background:var(--hub-bg);color:var(--hub-ink)}
 .view{padding-block:22px 70px}
 .picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
 .pick{background:var(--hub-card);border:2px solid var(--hub-line);border-radius:14px;padding:14px 16px;text-align:left;display:flex;gap:12px;align-items:flex-start}
-.pick.on{border-color:var(--hub-ink)}
-.pick .sw{flex:0 0 44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff}
+.pick.on{border-color:var(--brand)}
+.pick .sw{flex:0 0 44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:800}
 .pick b{display:block;font-size:15px}
 .pick span{font-size:13px;color:var(--hub-muted)}
-.stagegrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.stagegrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;align-items:start}
 .notes{background:var(--hub-card);border:1px solid var(--hub-line);border-radius:14px;padding:16px 18px;font-size:14px}
 .notes h3{font-size:15px;margin:0 0 6px}
 .notes ul{margin:6px 0 12px;padding-left:18px}.notes li{margin:4px 0}
 .notes .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-muted)}
+.notes .src{margin-top:14px;padding-top:12px;border-top:1px solid var(--hub-line);font-size:13px;color:var(--hub-muted)}
+.btnDemo{margin-top:10px;width:100%;border:1.5px solid var(--brand);color:var(--brand);background:#fff;border-radius:10px;min-height:44px;font-weight:700}
 
 .device{margin:0 auto;max-width:100%}
 .phone{width:400px;background:#0c1116;border-radius:44px;padding:11px;box-shadow:0 24px 60px rgba(15,25,40,.25)}
-.phone .scr{border-radius:34px;overflow:hidden;height:790px;display:flex;flex-direction:column}
-.tablet{width:100%;max-width:860px;background:#161b22;border-radius:30px;padding:16px;box-shadow:0 24px 60px rgba(15,25,40,.22)}
-.tablet .scr{border-radius:16px;overflow:hidden;height:820px;display:flex}
+.phone .scr{border-radius:34px;overflow:hidden;height:800px;display:flex;flex-direction:column}
+.tablet{width:100%;max-width:880px;background:#161b22;border-radius:30px;padding:16px;box-shadow:0 24px 60px rgba(15,25,40,.22)}
+.tablet .scr{border-radius:16px;overflow:hidden;height:840px;display:flex}
 
-/* ===== BLOCKS (shared markup, styled per variant) ===== */
+/* ===== skupni bloki ===== */
 .b-info h4{margin:0 0 4px}
-.b-info p{margin:0 0 8px}.b-info ul{margin:4px 0 8px;padding-left:20px}.b-info li{margin:3px 0}
-.b-field{margin:16px 0}
+.b-info p{margin:0 0 8px}.b-info p:last-child{margin-bottom:0}.b-info ul,.b-info ol{margin:4px 0 8px;padding-left:20px}.b-info li{margin:3px 0}
+.b-field{margin:14px 0}
 .b-field>label,.b-lbl{display:block;font-weight:600;margin-bottom:6px}
 .b-hint{font-size:.88em;margin:-2px 0 8px}
-.b-field input[type=text],.b-field textarea,.b-field select,.inp{width:100%;font:inherit;padding:12px 13px;border-radius:12px;border:1.5px solid;background:#fff;color:inherit}
-.b-field textarea,.inp.ta{min-height:76px;resize:vertical}
+.inp,.b-field input[type=text],.b-field textarea{width:100%;font:inherit;padding:12px 13px;border-radius:12px;border:1.5px solid;background:#fff;color:inherit}
+.b-field textarea,.inp.ta{min-height:84px;resize:vertical}
+.rez{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid;border-radius:999px;padding:9px 14px;min-height:44px;background:#fff}
-.scale{display:flex;align-items:center;gap:12px}.scale input{flex:1;height:44px}
-.scaleV{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;flex:0 0 auto}
-.yn{padding:12px 0;border-bottom:1px solid}
-.yn .q{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.yn .seg{display:flex;flex:0 0 auto;border:1.5px solid;border-radius:11px;overflow:hidden}
-.yn .seg button{border:0;background:#fff;padding:10px 16px;min-height:44px;font-weight:600}
-.yn .det{margin-top:8px}
+.chip{border:1.5px solid;border-radius:999px;padding:9px 16px;min-height:44px;background:#fff}
 .b-check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
-.b-check input{width:22px;height:22px;margin-top:2px;flex:0 0 auto}
+.b-check input{width:24px;height:24px;margin-top:1px;flex:0 0 auto}
 .tog{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid}
 .tog .t{flex:1}.tog small{display:block;opacity:.8;margin-top:2px}
 .sw2{position:relative;width:52px;height:30px;border-radius:30px;border:0;flex:0 0 auto;transition:background .2s}
 .sw2::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
 .sw2.on::after{left:25px}.sw2:disabled{opacity:.7;cursor:default}
+.stmts{margin:6px 0;padding-left:0;list-style:none;counter-reset:st}
+.stmts li{counter-increment:st;position:relative;padding:10px 0 10px 38px;border-bottom:1px solid}
+.stmts li::before{content:counter(st);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.stmts .gl{display:block;font-size:.88em;margin-top:3px}
+.later{border-radius:14px;padding:14px 16px;margin:14px 0}
+.later .ln{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px dashed;padding:14px 0 6px;font-size:14px}
 .sig{margin:16px 0}
 .sigPad{position:relative;height:150px;border-radius:12px;border:2px dashed;touch-action:none;background:#fff}
 .sigPad canvas{width:100%;height:100%;display:block;cursor:crosshair}
 .sigPad .ph{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.6}
 .sigPad .base{position:absolute;left:18px;right:18px;bottom:36px;border-bottom:1px solid #cfd5dc;pointer-events:none}
-.sigMeta{display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px;opacity:.85}
+.sigMeta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-top:6px;opacity:.85}
 .lnk{background:none;border:0;padding:0;font-weight:600;text-decoration:underline}
 
-/* ===== A - Mirna ordinacija (wizard) ===== */
+/* ===== A - Mirna ordinacija ===== */
 .vA{font:17px/1.55 "Source Sans 3",system-ui,sans-serif;color:var(--a-ink);background:var(--a-bg)}
 .vA h2,.vA h3,.vA h4{font-family:"Lexend",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
-.vA .aHead{background:var(--a-card);padding:18px 20px 14px;border-bottom:1px solid var(--a-line)}
-.vA .brand{display:flex;align-items:center;gap:10px;font-family:"Lexend",sans-serif;font-weight:600;font-size:15px}
-.vA .mark{width:34px;height:34px;border-radius:50%;background:var(--a-pri);color:#fff;display:grid;place-items:center;font-size:13px}
-.vA .dots{display:flex;gap:5px;margin-top:14px}.vA .dots i{flex:1;height:6px;border-radius:6px;background:var(--a-line)}.vA .dots i.on{background:var(--a-pri)}
+.vA .aHead{background:var(--a-card);padding:16px 20px 13px;border-bottom:1px solid var(--a-line)}
+.wm{line-height:1.15}.wm b{display:block;font:700 13.5px "Lexend",sans-serif;letter-spacing:.12em;color:var(--brand)}.wm span{font-size:12.5px;color:var(--a-muted)}
+.vA .dots{display:flex;gap:4px;margin-top:13px}.vA .dots i{flex:1;height:6px;border-radius:6px;background:var(--a-line)}.vA .dots i.on{background:var(--a-pri)}
 .vA .meta{display:flex;justify-content:space-between;font-size:13.5px;color:var(--a-muted);margin-top:7px}
-.vA .aBody{flex:1;overflow-y:auto;padding:22px 22px 28px}
-.vA .aBody h2{font-size:23px;line-height:1.25;margin:4px 0 10px}
+.vA .aBody{flex:1;overflow-y:auto;padding:20px 20px 28px}
+.vA .aBody h2{font-size:23px;line-height:1.25;margin:6px 0 10px}
 .vA .docTag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--a-pri);background:var(--a-soft);border-radius:999px;padding:4px 12px}
 .vA .b-info{background:var(--a-card);border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 0 var(--a-line)}
 .vA .b-info h4{font-size:16px;color:var(--a-pri)}
-.vA .b-why{background:var(--a-soft);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:15.5px}
+.vA .b-why{color:var(--a-muted);margin:0 0 12px;font-size:16px}
+.vA .note{background:var(--a-soft);border-radius:14px;padding:11px 14px;margin:10px 0;font-size:15.5px}
+.vA .note.amber{background:var(--amber-bg);color:#5c3d00}
 .vA .b-hint{color:var(--a-muted)}
-.vA .b-field input,.vA .b-field textarea,.vA .b-field select{border-color:var(--a-line)}
+.vA .b-field input,.vA .b-field textarea,.vA .inp{border-color:var(--a-line)}
+.vA .rez{background:var(--a-soft);color:var(--a-pri)}
 .vA .chip{border-color:var(--a-line);color:var(--a-ink)}.vA .chip.on{background:var(--a-pri);border-color:var(--a-pri);color:#fff}
-.vA .yn{border-color:var(--a-line)}.vA .yn .seg{border-color:var(--a-line)}
-.vA .yn .seg button.on[data-v=da]{background:#b45309;color:#fff}.vA .yn .seg button.on[data-v=ne]{background:var(--a-pri);color:#fff}
-.vA .yn .hint{font-size:14px;color:var(--a-muted);margin-top:2px}
+.vA .yn{background:var(--a-card);border-radius:16px;padding:14px 16px 16px;margin:10px 0;box-shadow:0 1px 0 var(--a-line)}
+.vA .yn .qt{font-weight:600;line-height:1.4}
+.vA .yn .hint{font-size:14.5px;color:var(--a-muted);margin-top:4px}
+.vA .yn .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.vA .yn .seg button{border:1.5px solid var(--a-line);border-radius:12px;background:#fff;min-height:50px;font:600 16px "Lexend",sans-serif}
+.vA .yn .seg button.on[data-v=da]{background:var(--a-da);border-color:var(--a-da);color:#fff}.vA .yn .seg button.on[data-v=ne]{background:var(--a-pri);border-color:var(--a-pri);color:#fff}
+.vA .yn .det{margin-top:10px}
 .vA .b-check input{accent-color:var(--a-pri)}
-.vA .tog{border-color:var(--a-line)}.vA .sw2{background:#b9cdd4}.vA .sw2.on{background:var(--a-pri)}
+.vA .tog{border-color:var(--a-line)}.vA .sw2{background:#b7cccc}.vA .sw2.on{background:var(--a-pri)}
+.vA .stmts li{border-color:var(--a-line)}.vA .stmts li::before{background:var(--a-soft);color:var(--a-pri)}.vA .stmts .gl{color:var(--a-muted)}
+.vA .later{background:var(--a-card);box-shadow:0 1px 0 var(--a-line)}.vA .later .ln{border-color:var(--a-line);color:var(--a-muted)}
+.vA .subh{font:600 18px "Lexend",sans-serif;margin:22px 0 4px;color:var(--a-pri)}
 .vA .sigPad{border-color:var(--a-pri)}
 .vA .aNav{display:flex;gap:10px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--a-card);border-top:1px solid var(--a-line)}
 .vA .btn{border:0;border-radius:14px;min-height:54px;padding:0 18px;font-weight:700;font-family:"Lexend",sans-serif;font-size:16px}
-.vA .btn.pri{flex:1;background:var(--a-pri);color:#fff}.vA .btn.pri:disabled{background:#9fb8c0}
+.vA .btn.pri{flex:1;background:var(--a-pri);color:#fff}.vA .btn.pri:disabled{background:#a5c2c3}
 .vA .btn.sec{background:var(--a-soft);color:var(--a-ink)}
-.vA .appt{background:var(--a-card);border-radius:16px;padding:16px;margin:12px 0;border-left:5px solid var(--a-go)}
+.vA .appt{background:var(--a-card);border-radius:16px;padding:16px;margin:12px 0;border-left:5px solid var(--a-pri)}
 .vA .lnk{color:var(--a-pri)}
 
 /* ===== B - Pogovor z Matejem ===== */
 .vB{font:16px/1.5 "Noto Sans",system-ui,sans-serif;color:var(--b-ink);background:var(--b-bg)}
-.vB .bHead{background:var(--b-acc);color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.vB .bHead{background:var(--b-acc);color:#fff;padding:15px 18px;display:flex;gap:12px;align-items:center}
 .vB .av{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--b-acc);display:grid;place-items:center;font:800 15px "Figtree",sans-serif;flex:0 0 auto}
 .vB .bHead b{font:700 16px "Figtree",sans-serif;display:block}
 .vB .bHead span{font-size:12.5px;opacity:.85}
-.vB .bHead .pc{margin-left:auto;font:700 13px "Figtree",sans-serif;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px}
+.vB .bHead .pc{margin-left:auto;font:700 13px "Figtree",sans-serif;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;opacity:1;white-space:nowrap}
 .vB .log{flex:1;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:8px}
-.vB .msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15.5px}
+.vB .msg{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15.5px}
 .vB .bot{background:var(--b-bot);border-bottom-left-radius:6px;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.06)}
 .vB .bot h4{font:700 15px "Figtree",sans-serif;margin:0 0 4px}
-.vB .bot p{margin:0 0 6px}.vB .bot p:last-child{margin:0}.vB .bot ul{margin:4px 0;padding-left:18px}
+.vB .bot p{margin:0 0 6px}.vB .bot p:last-child{margin:0}.vB .bot ul,.vB .bot ol{margin:4px 0;padding-left:18px}
 .vB .bot .hint{font-size:13.5px;color:var(--b-muted);margin-top:4px}
-.vB .me{background:var(--b-me);color:var(--b-me-ink);border-bottom-right-radius:6px;align-self:flex-end}
+.vB .bot.note{background:#e3efee}.vB .bot.note.amber{background:var(--amber-bg)}
+.vB .bot .stmts li{border-color:var(--b-line);padding:7px 0 7px 32px;font-size:14.5px}.vB .bot .stmts li::before{top:7px;width:22px;height:22px;font-size:12px;background:#e3efee;color:var(--b-acc)}.vB .bot .stmts .gl{color:var(--b-muted)}
+.vB .me{background:var(--b-me);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .vB .me img{display:block;height:54px;background:#fff;border-radius:8px}
-.vB .div{align-self:center;font:700 11.5px "Figtree",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b-muted);background:var(--b-soft);border-radius:999px;padding:5px 12px;margin:8px 0 2px}
-.vB .comp{background:#fff;border-top:1px solid var(--b-line);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.vB .div{align-self:center;font:700 11.5px "Figtree",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b-muted);background:var(--b-soft);border-radius:999px;padding:5px 12px;margin:8px 0 2px;text-align:center}
+.vB .comp{background:#fff;border-top:1px solid var(--b-line);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-height:62%;overflow-y:auto}
 .vB .qr{display:flex;flex-wrap:wrap;gap:8px}
-.vB .qb{border:1.5px solid var(--b-acc);color:var(--b-acc);background:#fff;border-radius:999px;padding:10px 16px;min-height:46px;font:700 15px "Figtree",sans-serif}
+.vB .qb{border:1.5px solid var(--b-acc);color:var(--b-acc);background:#fff;border-radius:999px;padding:10px 18px;min-height:46px;font:700 15px "Figtree",sans-serif}
 .vB .qb.fill{background:var(--b-acc);color:#fff}
 .vB .qb:disabled{opacity:.4}
 .vB .inp{border-color:var(--b-line);margin-bottom:8px}
+.vB .ff label{display:block;font-size:13px;font-weight:600;color:var(--b-muted);margin:6px 0 3px}
+.vB .ff .inp{padding:9px 11px;margin-bottom:2px}
+.vB .rez{background:var(--b-soft);color:var(--b-acc)}
 .vB .chip{border-color:var(--b-line)}.vB .chip.on{background:var(--b-acc);color:#fff;border-color:var(--b-acc)}
 .vB .sigPad{border-color:var(--b-acc);height:130px}
-.vB .undo{background:none;border:0;color:var(--b-muted);font-size:13px;text-decoration:underline;padding:6px 0 0}
-.vB .typing{align-self:flex-start;font-size:12.5px;color:var(--b-muted)}
-.vB .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:14.5px}
-.vB .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--b-acc)}
+.vB .undo{background:none;border:0;color:var(--b-muted);font-size:13px;text-decoration:underline;padding:8px 0 0}
 
-/* ===== C - Digitalni dokument ===== */
-.vC{font:15.5px/1.6 "Inter",system-ui,sans-serif;color:var(--c-ink);background:var(--c-desk);display:flex;width:100%}
-.vC .toc{width:230px;flex:0 0 auto;background:#f7f8fb;border-right:1px solid var(--c-line);padding:20px 14px;overflow-y:auto}
-.vC .toc .who{font:600 17px "Newsreader",Georgia,serif;margin-bottom:2px}
-.vC .toc .sub{font-size:12.5px;color:var(--c-muted);margin-bottom:16px}
-.vC .bar{height:8px;border-radius:8px;background:var(--c-line);overflow:hidden;margin:6px 0 4px}.vC .bar i{display:block;height:100%;background:var(--c-navy)}
+/* ===== C - Digitalni dokument (zrcali Word predlogo) ===== */
+.vC{font:15px/1.55 "Arimo",Arial,sans-serif;color:var(--c-ink);background:var(--c-desk);display:flex;width:100%}
+.vC .toc{width:236px;flex:0 0 auto;background:var(--c-mist);border-right:1px solid var(--c-line);padding:20px 14px;overflow-y:auto}
+.vC .toc .wm b{font-family:"Arimo",sans-serif;font-size:12.5px}
+.vC .toc .sub{font-size:12.5px;color:var(--c-muted);margin:10px 0 14px}
+.vC .bar{height:8px;border-radius:8px;background:var(--c-line);overflow:hidden;margin:6px 0 4px}.vC .bar i{display:block;height:100%;background:var(--c-teal)}
 .vC .toc ol{list-style:none;padding:0;margin:14px 0 0}
 .vC .toc li button{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:7px 6px;border-radius:8px;font-size:13.5px}
-.vC .toc li button:hover{background:#eceff5}
-.vC .toc .st{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #b8c0cc;margin-top:2px}
+.vC .toc li button:hover{background:#e6eeee}
+.vC .toc .st{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #b0c0c0;margin-top:2px}
 .vC .toc .st.ok{background:var(--ok);border-color:var(--ok)}
 .vC .toc .st.need{border-color:#d4a017;background:#fff7d6}
 .vC .toc .grp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted);margin:12px 6px 2px}
 .vC .cScroll{flex:1;overflow-y:auto;padding:26px 26px 60px}
-.vC .sheet{background:var(--c-paper);max-width:640px;margin:0 auto 22px;padding:38px 44px;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.03),0 10px 30px rgba(20,30,50,.10)}
-.vC .sheet .lh{display:flex;justify-content:space-between;font-size:12px;color:var(--c-muted);border-bottom:2px solid var(--c-navy);padding-bottom:10px;margin-bottom:20px}
-.vC .sheet h2{font:500 27px/1.2 "Newsreader",Georgia,serif;margin:0 0 6px;color:var(--c-navy)}
-.vC .sheet h3{font:600 19px "Newsreader",Georgia,serif;margin:26px 0 6px;padding-top:8px;border-top:1px solid var(--c-line)}
-.vC .sheet .docno{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted)}
-.vC .b-info h4{font:600 16px "Newsreader",Georgia,serif}
-.vC .b-why{font-style:italic;color:var(--c-muted);margin:4px 0 10px}
-.vC .b-hint{color:var(--c-muted)}
-.vC .b-field input,.vC .b-field textarea,.vC .b-field select{border-color:var(--c-line);border-radius:6px;background:#fbfcfe}
-.vC .chip{border-color:var(--c-line);border-radius:6px}.vC .chip.on{background:var(--c-navy);border-color:var(--c-navy);color:#fff}
-.vC .yn{border-color:var(--c-line)}.vC .yn .seg{border-color:var(--c-line);border-radius:6px}
-.vC .yn .seg button.on[data-v=da]{background:#9a3412;color:#fff}.vC .yn .seg button.on[data-v=ne]{background:var(--c-navy);color:#fff}
-.vC .yn .hint{font-size:13px;color:var(--c-muted)}
-.vC .b-check input{accent-color:var(--c-navy)}
-.vC .tog{border-color:var(--c-line)}.vC .sw2{background:#c4cad4}.vC .sw2.on{background:var(--c-navy)}
-.vA .sig .flag,.vB .sig .flag{display:none}
-.vC .sig{position:relative;padding-left:0}
-.vC .sig .flag{display:inline-flex;align-items:center;gap:6px;background:var(--c-tab);color:var(--c-tab-ink);font-weight:700;font-size:13px;padding:5px 12px 5px 10px;border-radius:4px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);margin-bottom:6px}
+.vC .sheet{background:var(--c-paper);max-width:680px;margin:0 auto 22px;padding:30px 44px 22px;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.03),0 10px 30px rgba(20,40,40,.10)}
+.vC .lh{text-align:right;font-size:11.5px;color:var(--c-muted);padding-bottom:10px;margin-bottom:22px;border-bottom:1px solid var(--c-line)}
+.vC .lh b{color:var(--c-teal);letter-spacing:.06em}
+.vC .ft{text-align:right;font-size:11px;color:var(--c-muted);border-top:1px solid var(--c-line);padding-top:10px;margin-top:26px}
+.vC .sheet h2{font:700 26px/1.2 "Arimo",sans-serif;margin:0 0 8px;color:var(--c-teal)}
+.vC .sheet h3{font:700 17px "Arimo",sans-serif;color:var(--c-teal);margin:24px 0 8px}
+.vC .lead{margin:0 0 12px}
+.vC .note{background:var(--c-tint);border-left:4px solid var(--c-teal);padding:10px 14px;margin:10px 0;font-size:14px}
+.vC .note.amber{background:var(--amber-bg);border-color:var(--amber);color:#5c3d00}
+.vC .b-info{margin:0 0 14px}
+.vC .b-info h4{font:700 15px "Arimo",sans-serif;color:var(--c-teal)}
+.vC .b-why{color:var(--c-muted);margin:4px 0 10px;font-size:14px}
+.vC .b-field input,.vC .b-field textarea{border-color:var(--c-line);border-radius:4px;background:var(--c-mist)}
+.vC .kvt{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.vC .kvt th{width:40%;text-align:left;font-weight:600;padding:5px 10px 5px 0;vertical-align:middle;color:var(--c-ink);border-bottom:1px solid var(--c-line)}
+.vC .kvt td{padding:4px 0;border-bottom:1px solid var(--c-line)}
+.vC .kvt input{width:100%;font:inherit;border:0;background:var(--c-mist);padding:9px 10px;border-radius:3px;color:inherit}
+.vC .kvt .ro{padding:9px 10px;color:var(--c-muted)}
+.vC .rez{background:var(--c-tint);color:var(--c-teal)}
+.vC .opts{display:flex;flex-wrap:wrap;gap:4px 16px}
+.vC .ob{display:inline-flex;align-items:center;gap:8px;background:none;border:0;min-height:40px;padding:0 4px}
+.bx{display:inline-grid;place-items:center;width:24px;height:24px;border:1.5px solid #8fa6a7;border-radius:3px;background:#fff;flex:0 0 auto}
+.bx svg{display:none}
+.on>.bx{background:var(--c-teal);border-color:var(--c-teal)}.on>.bx svg{display:block}
+.vC .qt{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+.vC .qt th{background:var(--c-tint);color:var(--c-teal);font-size:12.5px;text-align:left;padding:7px 8px;font-weight:700}
+.vC .qt th.c,.vC .qt td.c{text-align:center;width:52px}
+.vC .qt td{border-bottom:1px solid var(--c-line);padding:7px 8px;vertical-align:top}
+.vC .qt td.q .hint{font-size:12px;color:var(--c-muted);margin-top:2px}
+.vC .qt td.p{width:32%}
+.vC .qt td.p input{width:100%;font:inherit;font-size:13.5px;border:0;border-bottom:1px solid var(--c-line);background:transparent;padding:6px 2px;color:inherit}
+.vC .qt td.p input.need{border-bottom-color:#d4a017;background:#fffbea}
+.vC .qt .yb{background:none;border:0;width:44px;height:44px;display:inline-grid;place-items:center;padding:0}
+.vC .qt tr.open td.q{box-shadow:inset 3px 0 0 #e9c46a}
+.vC .stmts li{border-color:var(--c-line);font-size:14.5px}.vC .stmts li::before{background:var(--c-tint);color:var(--c-teal)}.vC .stmts .gl{color:var(--c-muted);font-style:italic}
+.vC .b-check input{accent-color:var(--c-teal)}
+.vC .tog{border-color:var(--c-line)}.vC .sw2{background:#c2cccc}.vC .sw2.on{background:var(--c-teal)}
+.vC .later{border:1px solid var(--c-line);border-radius:4px;background:var(--c-mist)}.vC .later .ln{border-color:#b9c6c6;color:var(--c-muted)}
+.vA .sig .flag,.vB .sig .flag,.paper .sig .flag{display:none}
+.vC .sig .flag{display:inline-flex;align-items:center;gap:6px;background:var(--c-tab);color:var(--c-tab-ink);font-weight:700;font-size:13px;padding:5px 14px 5px 10px;border-radius:3px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);margin-bottom:6px}
 .vC .sig.done .flag{background:var(--okbg);color:var(--ok)}
-.vC .sigPad{border-color:#c4cad4;border-style:solid;border-width:0 0 2px;border-radius:0;background:#fffef5}
-.vC .submit{max-width:640px;margin:0 auto;background:var(--c-paper);border-radius:6px;padding:22px 26px;box-shadow:0 10px 30px rgba(20,30,50,.10)}
-.vC .btnC{background:var(--c-navy);color:#fff;border:0;border-radius:8px;min-height:50px;padding:0 22px;font-weight:700}
+.vC .sigPad{border-color:#b9c6c6;border-style:solid;border-width:0 0 2px;border-radius:0;background:#fffef6}
+.vC .submit{max-width:680px;margin:0 auto;background:var(--c-paper);border-radius:4px;padding:22px 26px;box-shadow:0 10px 30px rgba(20,40,40,.10)}
+.vC .btnC{background:var(--c-teal);color:#fff;border:0;border-radius:6px;min-height:50px;padding:0 22px;font-weight:700}
 .vC .btnC:disabled{opacity:.45}
-.vC .miss button{background:none;border:0;color:var(--c-navy);text-decoration:underline;padding:2px 0;font-size:14px}
-.vC .lnk{color:var(--c-navy)}
+.vC .miss button{background:none;border:0;color:var(--c-teal);text-decoration:underline;padding:3px 0;font-size:14px;text-align:left}
+.vC .lnk{color:var(--c-teal)}
+.vC .chip{border-color:var(--c-line);border-radius:4px}.vC .chip.on{background:var(--c-teal);border-color:var(--c-teal);color:#fff}
 
 /* ===== CRM ===== */
 .crm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
 .panel{background:var(--hub-card);border:1px solid var(--hub-line);border-radius:14px}
 .crm .search{padding:14px;border-bottom:1px solid var(--hub-line)}
-.crm input[type=text],.crm textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--hub-line);border-radius:10px;background:#f8f9fb}
+.crm input[type=text],.crm textarea,.paper input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--hub-line);border-radius:10px;background:#f8f9fb}
 .crm textarea{min-height:70px}
 .flt{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--hub-line)}
 .fchip{border:1px solid var(--hub-line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13px}
 .fchip.on{background:var(--hub-ink);color:#fff;border-color:var(--hub-ink)}
 .plist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hub-line);padding:12px 14px}
-.plist button.on{background:#f1f3f6}
+.plist button.on{background:#eef5f5}
 .plist .s{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--hub-muted);margin-top:2px}
 .pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
@@ -206,7 +243,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .recHead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--hub-line);padding-bottom:12px}
 .recHead h2{margin:0;font-size:22px}
 .alert{border-radius:10px;padding:10px 13px;margin:10px 0;font-size:14px}
-.alert.bad{background:var(--badbg);color:var(--bad)}.alert.warn{background:var(--warnbg);color:var(--warn)}.alert.ok{background:var(--okbg);color:var(--ok)}
+.alert ul{margin:4px 0 0;padding-left:18px}
+.alert.bad{background:var(--badbg);color:var(--bad)}.alert.warn{background:var(--warnbg);color:var(--warn)}.alert.ok{background:var(--okbg);color:var(--ok)}.alert.info{background:var(--brand-tint);color:var(--brand-deep)}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 .kv div{background:#f6f7f9;border-radius:10px;padding:8px 11px;min-width:0}
 .kv small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-muted)}
@@ -214,29 +252,41 @@ button{font:inherit;cursor:pointer;color:inherit}
 .secH{font-size:15px;margin:20px 0 8px}
 .tblw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hub-line);vertical-align:top}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-muted);font-weight:600}
+.crm th,.crm td,.build th,.build td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hub-line);vertical-align:top}
+.crm th,.build th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-muted);font-weight:600}
 .btnH{border:1px solid var(--hub-line);background:#fff;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:600}
 .btnH.dark{background:var(--hub-ink);color:#fff;border-color:var(--hub-ink)}
+.btnH.teal{background:var(--brand);color:#fff;border-color:var(--brand)}
 .tl .it{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--hub-line)}
-.tl .d{width:10px;height:10px;border-radius:50%;background:var(--hub-ink);margin-top:6px;flex:0 0 auto}
+.tl .d{width:10px;height:10px;border-radius:50%;background:var(--brand);margin-top:6px;flex:0 0 auto}
 .find{background:#f6f7f9;border-radius:12px;padding:14px}
 .find .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .find label{display:block;font-weight:600;font-size:13.5px;margin:10px 0 5px}
-.modal{position:fixed;inset:0;background:rgba(8,14,22,.55);display:flex;justify-content:center;align-items:flex-start;padding:30px 16px;overflow-y:auto;z-index:50}
-.paper{background:#fff;color:#1b1b1b;width:640px;max-width:100%;border-radius:6px;padding:38px 42px;font-size:13.5px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.paper .hdr{display:flex;justify-content:space-between;border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:14px;font-size:12px;color:#555}
-.paper h2{font:500 21px "Newsreader",Georgia,serif;color:#1e3a8a;margin:0 0 2px}
-.paper .ans{display:grid;grid-template-columns:190px 1fr;gap:4px 12px;margin:8px 0}
+.modal{position:fixed;inset:0;background:rgba(8,20,22,.55);display:flex;justify-content:center;align-items:flex-start;padding:30px 16px;overflow-y:auto;z-index:50}
+.paper{background:#fff;color:#1b1b1b;width:700px;max-width:100%;border-radius:4px;padding:30px 42px;font:13.5px/1.5 "Arimo",Arial,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.paper .hdr{text-align:right;border-bottom:1px solid #dbe4e4;padding-bottom:8px;margin-bottom:16px;font-size:11px;color:#666}
+.paper .hdr b{color:#007A7F;letter-spacing:.06em}
+.paper .ftr{text-align:right;border-top:1px solid #dbe4e4;padding-top:8px;margin-top:20px;font-size:10.5px;color:#777}
+.paper h2{font:700 21px "Arimo",sans-serif;color:#007A7F;margin:0 0 4px}
+.paper h4{color:#007A7F;margin:16px 0 6px;font-size:14px}
+.paper .ans{display:grid;grid-template-columns:200px 1fr;gap:3px 12px;margin:6px 0}
 .paper .ans div:nth-child(odd){color:#666}
-.paper .audit{margin-top:20px;background:#f4f6f8;border-radius:6px;padding:10px 12px;font:11px/1.5 ui-monospace,Menlo,monospace;color:#444;overflow-wrap:anywhere}
+.paper table{font-size:12.5px}
+.paper th{background:#E7F6F6;color:#007A7F;text-align:left;padding:5px 7px;font-size:11.5px}
+.paper td{border-bottom:1px solid #e3e9e9;padding:5px 7px;vertical-align:top}
+.paper tr.hit td{background:#fff6e5}
+.paper .audit{margin-top:18px;background:#f4f6f6;border-radius:6px;padding:10px 12px;font:11px/1.5 ui-monospace,Menlo,monospace;color:#444;overflow-wrap:anywhere}
+.paper .sg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.paper .sg div{border-bottom:1px solid #999;min-height:64px}
+.paper .sg small{display:block;color:#666;margin-top:4px}
+.paper .sigPad{border-color:#007A7F;height:130px}
 
 /* ===== OPOMNIKI + GRADNJA ===== */
 .rgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
 .lane{position:relative;margin:16px 0 0;padding-left:24px}
 .lane::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--hub-line)}
 .ev{position:relative;padding:6px 0 14px}
-.ev::before{content:"";position:absolute;left:-22px;top:11px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--hub-ink)}
+.ev::before{content:"";position:absolute;left:-22px;top:11px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--brand)}
 .ev.skip{opacity:.45}.ev.alarm::before{background:var(--bad);border-color:var(--bad)}
 .ev .w{font:12px ui-monospace,Menlo,monospace;color:var(--hub-muted)}
 .ev b{display:block}
@@ -244,13 +294,15 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-
 .segc button{border:0;background:#fff;padding:8px 12px;font-size:13.5px}
 .segc button.on{background:var(--hub-ink);color:#fff}
 .msgbox{background:#f6f7f9;border:1px solid var(--hub-line);border-radius:12px;padding:12px 14px;font-size:13.5px;white-space:pre-wrap;margin:10px 0}
-.build{max-width:860px}
+.build{max-width:880px}
 .build h2{font-size:22px;margin:4px 0 10px;text-wrap:balance}
 .build .pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .build .pt{background:var(--hub-card);border:1px solid var(--hub-line);border-radius:12px;padding:14px 16px}
 .build .pt b{display:block;margin-bottom:3px}
 .build .pt span{color:var(--hub-muted);font-size:14px}
-.build h3{font-size:16px;margin:24px 0 8px}
+.build h3{font-size:16px;margin:26px 0 8px}
+.build .docs2{background:var(--hub-card);border:1px solid var(--hub-line);border-left:4px solid var(--brand);border-radius:12px;padding:14px 18px}
+.build .docs2 li{margin:6px 0}
 
 @media (max-width:980px){
   .stagegrid,.crm,.rgrid{grid-template-columns:1fr}
@@ -261,15 +313,24 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-
 @media (max-width:640px){
   .build .pts{grid-template-columns:1fr}
   .tablet{padding:0;border-radius:0;background:none;box-shadow:none}
-  .tablet .scr{height:80vh;border-radius:14px;border:1px solid var(--hub-line)}
+  .tablet .scr{height:82vh;border-radius:14px;border:1px solid var(--hub-line)}
   .vC .cScroll{padding:12px 8px 40px}
-  .vC .sheet{padding:24px 18px}
-  .find .g2{grid-template-columns:1fr}
-  .paper{padding:22px 18px}.paper .ans{grid-template-columns:1fr}
+  .vC .sheet{padding:20px 16px}
+  .vC .qt thead{display:none}
+  .vC .qt tr{display:grid;grid-template-columns:1fr auto auto;align-items:center;border-bottom:1px solid var(--c-line);padding:6px 0}
+  .vC .qt td{border:0;padding:4px 6px}
+  .vC .qt td.q{grid-column:1/-1}
+  .vC .qt td.c{width:auto;display:flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--c-muted)}
+  .vC .qt td.c::after{content:attr(data-l)}
+  .vC .qt td.p{grid-column:1/-1;width:auto}
+  .vC .kvt th,.vC .kvt td{display:block;width:100%;border:0;padding:2px 0}
+  .vC .kvt tr{display:block;border-bottom:1px solid var(--c-line);padding:6px 0}
+  .find .g2,.paper .sg{grid-template-columns:1fr}
+  .paper{padding:22px 16px}.paper .ans{grid-template-columns:1fr}
 }
 @media (max-width:440px){
   .phone{width:100%;padding:0;border-radius:0;background:none;box-shadow:none}
-  .phone .scr{height:82vh;border-radius:18px;border:1px solid var(--hub-line)}
+  .phone .scr{height:84vh;border-radius:18px;border:1px solid var(--hub-line)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -280,7 +341,7 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-
   <div class="wrap">
     <div class="eyebrow">Fizioterapija Ipavec - predogled</div>
     <h1>Digitalni dokumenti pred prvim obiskom</h1>
-    <p>Klikabilni prototip z izmišljenimi podatki - nič se ne pošilja in ne shranjuje. Besedila dokumentov so primer; končna bodo narejena iz Matejevih dokumentov.</p>
+    <p>Klikabilni prototip z izmišljeno pacientko - nič se ne pošilja in ne shranjuje. Sprejemni vprašalnik (01) in Privolitev v obravnavo (02) sta tvoja dokumenta, različica 8. 9. 2026, besedilo je preneseno dobesedno. Zasebnost (03) je naš predlog, dokler ne dobimo tvojega.</p>
     <nav class="hub-tabs" id="tabs">
       <a href="#oblika-a" data-v="portal">1. Portal za paciente (3 oblike)</a>
       <a href="#crm" data-v="crm">2. Matejev CRM</a>
@@ -293,14 +354,14 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-
 <!-- ============ PORTAL ============ -->
 <section class="view wrap" id="v-portal">
   <div class="picker" id="picker">
-    <button class="pick" data-var="A"><span class="sw" style="background:#0e7490">A</span><span><b>Mirna ordinacija</b><span>Korak za korakom na telefonu. Velike tipke in pisava, ena stvar naenkrat.</span></span></button>
-    <button class="pick" data-var="B"><span class="sw" style="background:#2f5d4a">B</span><span><b>Pogovor z Matejem</b><span>Kot sporočila: Matej vpraša, pacient odgovori s klikom. Najbolj oseben.</span></span></button>
-    <button class="pick" data-var="C"><span class="sw" style="background:#1e3a8a">C</span><span><b>Digitalni dokument</b><span>Pravi dokument na zaslonu, za tablico ali računalnik. Kazalo in rumene oznake za podpis.</span></span></button>
+    <button class="pick" data-var="A"><span class="sw" style="background:#007A7F;color:#fff">A</span><span><b>Mirna ordinacija</b><span>Korak za korakom na telefonu. Eno vprašanje na kartico, velike tipke Da / Ne.</span></span></button>
+    <button class="pick" data-var="B"><span class="sw" style="background:#f3f0ea;color:#005457;border:2px solid #005457">B</span><span><b>Pogovor z Matejem</b><span>Kot sporočila: Matej vpraša, pacient odgovori s klikom. Najbolj oseben.</span></span></button>
+    <button class="pick" data-var="C"><span class="sw" style="background:#fff;color:#007A7F;border:2px solid #007A7F">C</span><span><b>Digitalni dokument</b><span>Tvoj Word dokument, le da se izpolni na zaslonu. Za tablico v čakalnici ali računalnik.</span></span></button>
   </div>
   <div class="stagegrid">
     <div>
       <div class="device phone" id="devA"><div class="scr vA" id="vA">
-        <div class="aHead"><div class="brand"><span class="mark">FI</span>Fizioterapija Ipavec</div><div class="dots" id="aDots"></div><div class="meta"><span id="aName"></span><span id="aNum"></span></div></div>
+        <div class="aHead"><div class="wm"><b>FIZIOTERAPIJA IPAVEC</b><span>Fizioterapija in rehabilitacija</span></div><div class="dots" id="aDots"></div><div class="meta"><span id="aName"></span><span id="aNum"></span></div></div>
         <div class="aBody" id="aBody"></div>
         <div class="aNav" id="aNav"></div>
       </div></div>
@@ -335,7 +396,7 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-
   <div class="rgrid">
     <div class="panel" style="padding:18px 20px">
       <h2 style="font-size:20px;margin:0 0 6px">Kdaj kdo dobi kaj</h2>
-      <p style="color:var(--hub-muted);margin:0 0 12px">Opomniki gredo samo, dokler dokumenti niso oddani. Setmore-jev opomnik za termin ostane, kot je.</p>
+      <p style="color:var(--hub-muted);margin:0 0 12px">Opomniki gredo samo, dokler vprašalnik ni oddan. Setmore-jev opomnik za termin ostane, kot je.</p>
       <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-muted)">Kdaj se je pacient naročil?</div>
       <div class="segc" id="leadSeg" style="margin-top:6px"></div>
       <div class="lane" id="lane"></div>
@@ -353,159 +414,219 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--hub-
 <section class="view wrap" id="v-gradnja" hidden>
   <div class="build">
     <h2>Kako gradimo - na kratko</h2>
-    <p style="color:var(--hub-muted);max-width:70ch">Dva koraka: najprej tok dokumentov do pacienta, takoj za tem preprost CRM za hrambo. Tvoje obstoječe zapiske o pacientih zaenkrat pustimo pri miru.</p>
+    <p style="color:var(--hub-muted);max-width:72ch">Dva koraka: najprej pot dokumentov do pacienta, takoj za tem preprost CRM za hrambo. Tvoje obstoječe zapiske o pacientih zaenkrat pustimo pri miru.</p>
+
+    <h3>Tvoja dokumenta 01 in 02 v portalu</h3>
+    <div class="docs2"><ul>
+      <li><b>Besedilo je tvoje, dobesedno.</b> Vseh 37 vprašanj in polj iz vprašalnika in vseh 8 izjav iz privolitve. Dodali smo le kratke razlage "zakaj sprašujemo" in preprost povzetek ob vsaki izjavi - lahko jih izklopiš.</li>
+      <li><b>Manj tipkanja.</b> Ime, telefon in mail portal vzame iz Setmore rezervacije. Polje za pojasnilo se odpre samo, kadar je potrebno (ob DA; pri "Ali se trenutno počutite zdravi?" ob NE).</li>
+      <li><b>Nosečnost in dojenje</b> se ne prikažeta, če pacient izbere moški spol.</li>
+      <li><b>Privolitev podpišeta na terminu.</b> Izjava pravi, da je pacient že prejel pojasnila o ugotovitvah pregleda, zato jo doma samo prebere. Po pregledu jo na tablici podpišeta oba (pacient in ti) - pol minute, takoj v kartonu.</li>
+      <li><b>CRM ti pokaže, kar šteje.</b> Vsi odgovori DA in opozorilni znaki so na vrhu kartona, preden pacient pride.</li>
+    </ul></div>
+
+    <h3>Predlogi za besedilo (ti odločiš)</h3>
+    <ul>
+      <li>Vprašanje o okužbi ima v Wordu odvečne presledke in "zaradi katerega" - v portalu smo popravili v "okužbe, zaradi katere so potrebni posebni zaščitni ukrepi".</li>
+      <li>Privolitev v 7. točki omenja "obvestilo o zasebnosti izvajalca" - to besedilo potrebujemo. Do takrat je v portalu naš primer (dokument 03).</li>
+      <li>Razmisli o lestvici bolečine 0-10 v vprašalniku: hitro merilo napredka iz obiska v obisk.</li>
+    </ul>
+
     <div class="pts">
       <div class="pt"><b>Setmore ostane</b><span>Ob vsaki prvi rezervaciji se pacientu samodejno pošlje osebna povezava. Brez gesla, deluje na telefonu, tablici in računalniku.</span></div>
-      <div class="pt"><b>Ena rešitev za vse dokumente</b><span>Tvoje dokumente iz Worda pretvorimo v predloge. Nov dokument (npr. privolitev za suho igljanje) dodamo brez novega programiranja.</span></div>
-      <div class="pt"><b>Podpis s prstom, pravno veljaven</b><span>Vsak podpis dobi časovni žig, napravo in digitalni prstni odtis dokumenta. Za običajno fizioterapijo zadošča; za tvegane posege preverimo z odvetnico.</span></div>
-      <div class="pt"><b>Kopije prek varne povezave</b><span>Zdravstvenih podatkov ne pošiljamo kot prilogo maila (to je kršitev). Pacient dobi povezavo do kopij, ti obvestilo, dokument je v kartonu.</span></div>
-      <div class="pt"><b>Vse na enem mestu</b><span>Vpišeš ime in vidiš vse podpisane dokumente, svoje ugotovitve (4. dokument) in zgodovino obravnav.</span></div>
-      <div class="pt"><b>Varno in v EU</b><span>Šifrirani podatki na strežnikih v EU, prijava z dvema korakoma, dnevnik vseh vpogledov. Hramba po zakonu o zdravstveni dokumentaciji.</span></div>
-      <div class="pt"><b>Opomniki</b><span>Povabilo ob rezervaciji, opomnik 3 dni in 1 dan prej, tebi opozorilo 2 uri prej. Ko pacient odda, se ustavijo.</span></div>
+      <div class="pt"><b>Ena rešitev za vse dokumente</b><span>Vsak dokument je predloga. Nov dokument (npr. privolitev za suho igljanje) dodamo brez novega programiranja.</span></div>
+      <div class="pt"><b>Podpis s prstom</b><span>Vsak podpis dobi časovni žig, napravo in digitalni prstni odtis dokumenta. Za tvegane posege preverimo z odvetnico.</span></div>
+      <div class="pt"><b>Kopije prek varne povezave</b><span>Zdravstvenih podatkov ne pošiljamo kot prilogo maila. Pacient dobi povezavo do kopij, ti obvestilo.</span></div>
+      <div class="pt"><b>Varno in v EU</b><span>Šifrirani podatki na strežnikih v EU, prijava v dveh korakih, dnevnik vseh vpogledov. Hramba po zakonu o zdravstveni dokumentaciji.</span></div>
       <div class="pt"><b>Majhen tekoči strošek</b><span>Okvirno 15-40 EUR na mesec (strežnik, baza, mail in SMS po porabi).</span></div>
     </div>
     <h3>Časovnica</h3>
     <div class="tblw"><table>
       <thead><tr><th>Korak</th><th>Kaj</th><th>Okvirno</th></tr></thead>
       <tbody>
-        <tr><td><b>0</b></td><td>Izbereš obliko (A, B ali C), pošlješ dokumente; besedila prepišemo v prijazno obliko, pravnica pregleda</td><td>1 teden</td></tr>
+        <tr><td><b>0</b></td><td>Izbereš obliko (A, B ali C), pošlješ obvestilo o zasebnosti; pravnica pregleda</td><td>1 teden</td></tr>
         <tr><td><b>1</b></td><td>Portal z dokumenti, podpis, kopije, opomniki, tablica v ordinaciji</td><td>~2 tedna</td></tr>
-        <tr><td><b>2</b></td><td>CRM: iskanje, karton, 4. dokument, zgodovina, izvoz</td><td>~1-2 tedna</td></tr>
+        <tr><td><b>2</b></td><td>CRM: iskanje, karton, podpis privolitve na tablici, ugotovitve, zgodovina, izvoz</td><td>~1-2 tedna</td></tr>
         <tr><td><b>3</b></td><td>Po potrebi: narekovanje ugotovitev, merjenje napredka, angleščina</td><td>kasneje</td></tr>
       </tbody>
     </table></div>
-    <h3>Kar potrebujemo od tebe</h3>
+    <h3>Kar še potrebujemo od tebe</h3>
     <ul>
-      <li>Vse štiri dokumente v Wordu, logo in barve.</li>
       <li>Katero obliko portala (A, B ali C) imaš najraje - lahko tudi mešanica.</li>
-      <li>Katere tehnike izvajaš (suho igljanje, manipulacije, udarni val ...) - vpliva na način podpisa.</li>
-      <li>Kateri Setmore paket imaš in ali boš imel sodelavce z dostopom.</li>
+      <li>Obvestilo o zasebnosti (iz 7. točke privolitve) in obrazec za ugotovitve pregleda, če ga imaš.</li>
+      <li>Logo (barvo smo vzeli iz tvojih dokumentov).</li>
+      <li>Katere tehnike izvajaš (suho igljanje, manipulacije, udarni val ...) in kateri Setmore paket imaš.</li>
     </ul>
-    <p style="color:var(--hub-muted);font-size:13.5px">Za primerjavo smo pogledali, kako to rešujejo drugi: fizio programi "vse v enem" (Jane, Cliniko), dodatki za obrazce in podpis pri večjih klinikah in okulistih (Phreesia, Jotform) ter lastni portali v britanskem javnem zdravstvu (96 % pacientov izpolni digitalno). Za tvojo prakso je najboljši lasten portal ob Setmore.</p>
   </div>
 </section>
 
 <div id="modalRoot"></div>
 
 <script>
-/* ===================== CONTENT MODEL (ena predloga za vse oblike) ===================== */
-const TODAY=new Date(2026,11,3), APPT=new Date(2026,11,9,17,0);
+/* ===================== OSNOVE ===================== */
+const TODAY=new Date(2026,11,4), APPT=new Date(2026,11,9,17,0);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DNI=['nedelja','ponedeljek','torek','sreda','četrtek','petek','sobota'], MES=['januarja','februarja','marca','aprila','maja','junija','julija','avgusta','septembra','oktobra','novembra','decembra'];
 const fD=d=>DNI[d.getDay()]+', '+d.getDate()+'. '+MES[d.getMonth()];
-const fDT=d=>d.toLocaleDateString('sl-SI')+' ob '+d.toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'});
+const fS=d=>d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear();
+const fDT=d=>fS(d)+' ob '+d.toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'});
+const parseSl=s=>{ const m=String(s).match(/(\d+)\.\s*(\d+)\.\s*(\d{4})/); return m?new Date(+m[3],+m[2]-1,+m[1]):null; };
+const KRAJ='Ljubljana';
+const VER='8. 9. 2026';
+const ADDR='Neubergerjeva ulica 3, 1000 Ljubljana   |   +386 40 540 420   |   info@ipavec.si';
+const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 
-const S={name:'Ana Novak',email:'ana.novak@primer.si',phone:'041 000 111',born:'1988-04-12',
-  complaint:'Bolečina v spodnjem delu hrbta, ki občasno seva v desno nogo. Poslabša se po daljšem sedenju.',
-  region:['Spodnji del hrbta'],nprs:6,onset:'3-6 tednov',prior:'Pri osebni zdravnici, RTG brez posebnosti (okt. 2026).',
-  goal:'Spet brez bolečin teči 5 km in dvigovati hčerko.',meds:'Ibuprofen 400 mg po potrebi',allergy:'Penicilin',surgery:'Odstranitev slepiča (2015)',
-  yn:{},ynDet:{},flags:[],consent1:false,truth:false,c:{doc:true,progress:false,edu:false,social:false,remind:true},sig:{},sigAt:{}};
+const S={name:'Ana Novak',born:'12. 4. 1988',spol:'',naslov:'Trubarjeva cesta 10, 1000 Ljubljana',phone:'041 000 111',email:'ana.novak@primer.si',
+  poklic:'Računovodkinja, večinoma sedeče delo',sport:'Tek 2-krat na teden, joga',napotna:'',zavar:'Vzajemna, dopolnilno',
+  tezava:'Bolečina v spodnjem delu hrbta, ki občasno seva v desno nogo. Poslabša se po daljšem sedenju.',trajanje:'Približno 5 tednov',zacetek:'',
+  yn:{},det:{},potrdi:false,vImenu:false,zastopnik:'',privPrebrano:false,podrocje:'',
+  c:{doc:true,progress:false,edu:false,social:false,remind:true},sig:{},sigAt:{}};
 let submitted=false;
 
-const REGIONS=['Vrat','Rama','Komolec / zapestje','Zgornji del hrbta','Spodnji del hrbta','Kolk','Koleno','Gleženj / stopalo','Drugo'];
-const ONSET=['Manj kot 1 teden','1-2 tedna','3-6 tednov','6 tednov do 3 mesece','Več kot 3 mesece'];
-const GENERAL=[
- {k:'srce',q:'Bolezni srca ali ožilja, visok ali nizek krvni tlak',h:'Nekatere vaje in tehnike prilagodim obremenitvi srca.'},
- {k:'sladk',q:'Sladkorna bolezen',h:'Vpliva na celjenje tkiv in občutljivost kože.'},
- {k:'pljuca',q:'Astma ali druge bolezni dihal',h:'Pomembno pri intenzivnejših vajah.'},
- {k:'nevro',q:'Epilepsija, omotice ali nevrološke bolezni',h:'Zaradi varnosti pri vajah in položajih.'},
- {k:'kosti',q:'Osteoporoza ali revmatske bolezni',h:'Določa, katere ročne tehnike so primerne.'},
- {k:'rak',q:'Rak - sedanji ali pretekli',h:'Nekatere tehnike se ob raku ne smejo uporabljati.'}];
-const SPECIAL=[
- {k:'noseca',q:'Nosečnost ali možnost nosečnosti',h:'Nekateri položaji, elektroterapija in suho igljanje takrat niso primerni.'},
- {k:'pace',q:'Srčni spodbujevalnik ali drug elektronski vsadek',h:'Elektroterapija je takrat prepovedana.'},
- {k:'kovina',q:'Kovinski vsadki, proteze, vijaki',h:'Pomembno za elektroterapijo in tehnike na tem predelu.'},
- {k:'kri',q:'Zdravila za redčenje krvi ali motnje strjevanja',h:'Večje tveganje za modrice, zlasti pri suhem igljanju.'},
- {k:'koza',q:'Kožne bolezni, rane ali alergija na lepilne trakove',h:'Pomembno za tejping in elektrode.'},
- {k:'okuzba',q:'Trenutna okužba, vročina ali nalezljiva bolezen',h:'Takrat je bolje termin prestaviti - zate in za druge.'}];
-const FLAGS=['Nepojasnjena izguba telesne teže v zadnjih mesecih','Bolečina, ki se ponoči ne umiri in ni odvisna od položaja','Vročina, mrzlica ali nočno potenje skupaj z bolečino','Novi mravljinci, odrevenelost ali oslabelost v rokah ali nogah','Težave z zadrževanjem vode ali blata'];
+/* ===================== VSEBINA: Matejeva dokumenta 01 + 02 (dobesedno), 03 naš predlog ===================== */
+const DOCS={0:'Pred obiskom',1:'Sprejemni vprašalnik',2:'Privolitev v obravnavo',3:'Zasebnost in fotografije'};
+const DOCNO={1:'Sprejemni vprašalnik 01',2:'Privolitev v obravnavo 02',3:'Zasebnost in soglasja 03'};
+const notMale=()=>S.spol!=='moški';
+const Y=(k,q,o={})=>({t:'yn',k,q,...o});
+const FIELDS=[
+ {k:'name',label:'Ime in priimek',req:1,rez:1},{k:'born',label:'Datum rojstva',req:1,ph:'npr. 12. 4. 1988'},
+ {k:'spol',label:'Spol',pick:['ženski','moški']},
+ {k:'naslov',label:'Naslov'},{k:'phone',label:'Telefon',rez:1},{k:'email',label:'E-pošta',rez:1},
+ {k:'poklic',label:'Poklic / delovne obremenitve'},{k:'sport',label:'Šport, hobi ali druge aktivnosti'},
+ {k:'napotna',label:'Napotna diagnoza (če obstaja)'},{k:'zavar',label:'Zavarovalnica / nadstandardno zavarovanje'}];
+const STMTS=[
+ ['Prostovoljno privoljujem v izvedbo fizioterapevtskega pregleda in/ali obravnave.','Na obravnavo pridete po svoji volji.'],
+ ['Na meni razumljiv način sem prejel/-a pojasnila o ugotovitvah fizioterapevtskega pregleda, ciljih, vrsti in načinu predlagane obravnave, pričakovanih koristih, pomembnih tveganjih, možnih posledicah opustitve ter drugih možnostih obravnave.','Po pregledu vam razložim, kaj sem ugotovil, kaj predlagam in kakšne so druge možnosti. Zato privolitev podpiševa šele takrat.'],
+ ['Imel/-a sem možnost postaviti vprašanja in sem prejel/-a razumljiva pojasnila.','Vprašate lahko karkoli, tudi med obravnavo.'],
+ ['Razumem, da se lahko načrt obravnave glede na moje zdravstveno stanje, odziv in napredek sproti prilagaja ter da bom o pomembnejših spremembah predhodno obveščen/-a.','Načrt prilagajam vašemu napredku, večje spremembe vam vedno najprej povem.'],
+ ['Privolitev lahko kadar koli prekličem, posamezni postopek pa zavrnem.','Kadar koli lahko rečete ne, brez pojasnjevanja.'],
+ ['Potrjujem, da so podatki v sprejemnem vprašalniku po mojem najboljšem vedenju točni in popolni. Fizioterapevta bom obvestil/-a o spremembah, ki bi lahko vplivale na varnost obravnave.','Velja za vprašalnik, ki ga izpolnjujete zdaj.'],
+ ['Seznanjen/-a sem, da se podatki o oceni, obravnavi in njenem poteku vodijo kot zaupna zdravstvena dokumentacija ter obdelujejo skladno z veljavnimi predpisi in obvestilom o zasebnosti izvajalca.','Podrobnosti so v dokumentu 03 - Zasebnost.'],
+ ['Seznanjen/-a sem s kontraindikacijami, previdnostnimi ukrepi in možnimi odzivi po obravnavi, pomembnimi za dogovorjene postopke.','Pred vsakim postopkom vam povem, kdaj ni primeren in kaj lahko občutite po njem.']];
 const CLBL={doc:'Vodenje zdravstvene dokumentacije o moji obravnavi',progress:'Fotografije ali video drže in gibanja za mojo kartoteko',edu:'Anonimizirane fotografije za strokovno izobraževanje',social:'Prepoznavne fotografije ali video na spletu in družbenih omrežjih',remind:'Opomniki o terminih po mailu ali SMS'};
 
-const DOCS={0:'Pred obiskom',1:'Privolitev v obravnavo',2:'Zdravstveni vprašalnik',3:'Zasebnost in fotografije'};
 const FLOW=[
- {id:'w',doc:0,nav:'Dobrodošlica',title:'Pozdravljena, Ana',blocks:[
-   {t:'info',html:`<p>Veseli me, da prihajaš. Da bo najin prvi termin namenjen tebi in ne papirjem, te prosim, da si pred prihodom vzameš 7 minut.</p>`},
-   {t:'info',h:'Tvoj termin',html:`<p>${fD(APPT)} ob 17:00<br>Prvi pregled, približno 60 minut - Neubergerjeva 3, Ljubljana</p>`},
-   {t:'info',h:'Kaj te čaka',html:`<ul><li><b>Privolitev v obravnavo</b> - kako delam in kaj je dobro vedeti (1 min)</li><li><b>Zdravstveni vprašalnik</b> - da izberem varne in prave tehnike (4 min)</li><li><b>Zasebnost in fotografije</b> - ti odločiš, kaj dovoliš (1 min)</li></ul><p>Vsak dokument podpišeš s prstom. Lahko prekineš in se vrneš na isto povezavo - nič se ne izgubi.</p>`}]},
- {id:'e',doc:0,nav:'Kako poteka pregled',title:'Kako bo potekal prvi pregled',blocks:[
-   {t:'info',h:'Najprej pogovor',html:`<p>Povprašal te bom o težavi, delu, športu in o tem, kaj želiš spet početi brez bolečin. Na tvoje odgovore se pripravim že prej.</p>`},
-   {t:'info',h:'Nato ocena',html:`<p>Pogledal bom držo, gibanje in moč ter poiskal, od kod težava izvira - pogosto ni tam, kjer boli.</p>`},
-   {t:'info',h:'Na koncu načrt',html:`<p>Skupaj se dogovoriva o obravnavi in domačih vajah. Običajno začneva že prvič.</p>`},
-   {t:'info',h:'Prinesi s sabo',html:`<p>Udobna oblačila (kratke hlače, majica) ter izvide in slike (RTG, MR, UZ), če jih imaš. Termin lahko odpoveš v Setmore do 24 ur prej.</p>`}]},
- {id:'d1',doc:1,nav:'Privolitev',title:'Privolitev v fizioterapevtsko obravnavo',blocks:[
-   {t:'why',text:'Zakon pravi, da moraš pred obravnavo vedeti, kaj bom delal, zakaj in kaj lahko pričakuješ. Tukaj je to na kratko.'},
-   {t:'info',h:'Kaj obravnava vključuje',html:`<p>Pogovor, pregled in teste ter po dogovoru: ročno (manualno) terapijo, terapevtske vaje, tejping, elektroterapijo in suho igljanje. Pred vsako novo tehniko ti jo razložim.</p>`},
-   {t:'info',h:'Pričakovane koristi',html:`<p>Manj bolečine, boljša gibljivost in moč ter vrnitev k aktivnostim, ki so ti pomembne. Izida ne morem zagotoviti, lahko pa vsak korak prilagodim tvojemu odzivu.</p>`},
-   {t:'info',h:'Možni neželeni učinki (običajno blagi in kratki)',html:`<ul><li>mišična bolečina ali utrujenost 1-2 dni po obravnavi</li><li>začasno poslabšanje simptomov</li><li>pordela koža (tejping, elektrode)</li><li>modrica ali manjša krvavitev na mestu vboda (suho igljanje)</li></ul>`},
-   {t:'info',h:'Tvoje pravice',html:`<p>Kadar koli lahko vprašaš, zavrneš posamezno tehniko ali prekineš obravnavo - brez pojasnjevanja.</p>`},
-   {t:'check',k:'consent1',req:1,label:'Pojasnilo sem prebral/a in razumel/a, imel/a sem možnost postaviti vprašanja in privolim v fizioterapevtsko obravnavo.'},
-   {t:'sign',k:'d1'}]},
- {id:'d2a',doc:2,nav:'Tvoja težava',title:'Kaj te je pripeljalo k meni?',blocks:[
-   {t:'why',text:'Tvoje besede mi povedo več kot katerikoli test. Piši tako, kot bi povedal/a prijatelju.'},
-   {t:'text',k:'complaint',multi:1,label:'Opiši svojo težavo'},
-   {t:'chips',k:'region',label:'Kje te boli? (lahko več)',opts:REGIONS},
-   {t:'scale',k:'nprs',label:'Kako močna je bolečina danes? (0 = brez, 10 = najhujša)'},
-   {t:'select',k:'onset',label:'Kdaj se je začelo?',opts:ONSET},
-   {t:'text',k:'prior',multi:1,label:'Si bil/a zaradi tega že pri zdravniku ali na slikanju?'},
-   {t:'text',k:'goal',multi:1,label:'Kaj bi rad/a spet počel/a brez bolečin?',why:'To bo najin skupni cilj - po njem bova merila napredek.'}]},
- {id:'d2b',doc:2,nav:'Splošno zdravje',title:'Tvoje splošno zdravje',blocks:[
-   {t:'why',text:'Fizioterapija je varna, ko vem, s čim imam opravka. Nekatera stanja pomenijo, da izberem drugo tehniko - zato šteje vsak odgovor.'},
-   ...GENERAL.map(g=>({t:'yn',...g}))]},
- {id:'d2c',doc:2,nav:'Posebna stanja',title:'Posebna stanja, zdravila, operacije',blocks:[
-   {t:'why',text:'To so stvari, ki neposredno določajo, katerih tehnik ne smem uporabiti.'},
-   ...SPECIAL.map(g=>({t:'yn',...g})),
-   {t:'text',k:'meds',label:'Zdravila, ki jih redno jemlješ'},
-   {t:'text',k:'allergy',label:'Alergije (zdravila, lateks, lepila ...)'},
-   {t:'text',k:'surgery',label:'Operacije in večje poškodbe (kaj, kdaj)'}]},
- {id:'d2d',doc:2,nav:'Varnost in izjava',title:'Še zadnje varnostno preverjanje',blocks:[
-   {t:'why',text:'Ti znaki so redki, a pomembni. Če kaj velja zate, ni razloga za skrb - le preverim najprej to ali te usmerim k zdravniku.'},
-   {t:'flags'},
-   {t:'check',k:'truth',req:1,label:'Izjavljam, da so moji odgovori resnični in popolni ter da nisem zamolčal/a ničesar, kar bi lahko vplivalo na varnost obravnave. Spremembe zdravja sporočim pred naslednjim obiskom.'},
-   {t:'sign',k:'d2'}]},
- {id:'d3',doc:3,nav:'Zasebnost in fotografije',title:'Tvoji podatki in fotografije',blocks:[
-   {t:'why',text:'Tvoje zdravstvene podatke varujem kot zdravnik. Tukaj vidiš, kaj z njimi naredim, in sam/a izbereš, kaj dovoliš.'},
-   {t:'info',h:'Kaj se zgodi s tvojimi podatki',html:`<p>Uporabim jih samo za tvojo obravnavo in obveščanje o terminih. Shranjeni so šifrirano v EU, vidim jih samo jaz (in sodelavec, ki te morda prevzame). Hranim jih toliko, kot zakon določa za zdravstveno dokumentacijo. Imaš pravico do vpogleda, kopije in popravka.</p>`},
-   {t:'toggle',k:'doc',lock:1,sub:'Po zakonu za zdravstvene delavce - ne potrebuje soglasja.'},
-   {t:'toggle',k:'progress',sub:'Za spremljanje napredka. Vidi jih samo terapevt.'},
+ {id:'w',doc:0,nav:'Dobrodošlica',title:'Pozdravljeni, Ana',blocks:[
+   {t:'info',html:`<p>Veseli me, da prihajate. Da bo prvi termin namenjen vam in ne papirjem, vas prosim, da si pred prihodom vzamete približno 10 minut.</p>`},
+   {t:'info',h:'Vaš termin',html:`<p>${fD(APPT)} ob 17:00<br>Prvi pregled, približno 60 minut<br>Neubergerjeva ulica 3, Ljubljana</p>`},
+   {t:'info',h:'Kaj vas čaka',html:`<ol><li><b>Sprejemni vprašalnik</b> - o vaši težavi in zdravju, podpis s prstom (8 min)</li><li><b>Privolitev v obravnavo</b> - samo preberete, podpiševa jo skupaj na terminu (1 min)</li><li><b>Zasebnost in fotografije</b> - vi odločite, kaj dovolite (1 min)</li></ol><p>Lahko prekinete in se vrnete na isto povezavo - nič se ne izgubi.</p>`}]},
+ {id:'e',doc:0,nav:'Kako poteka prvi obisk',title:'Kako poteka prvi obisk',blocks:[
+   {t:'info',h:'Najprej pogovor',html:`<p>Pogovoriva se o težavi, delu, športu in o tem, kaj želite spet početi brez bolečin. Vaše odgovore preberem že pred terminom.</p>`},
+   {t:'info',h:'Nato pregled',html:`<p>Pogledam držo, gibanje in moč ter poiščem, od kod težava izvira - pogosto ni tam, kjer boli.</p>`},
+   {t:'info',h:'Pojasnilo in privolitev',html:`<p>Razložim vam ugotovitve, predlagano obravnavo, koristi in tveganja. Šele nato skupaj podpiševa privolitev in običajno že začneva.</p>`},
+   {t:'info',h:'Prinesite s seboj',html:`<p>Udobna oblačila (kratke hlače, majica) ter izvide in slike (RTG, MR, UZ), če jih imate.</p>`}]},
+ {id:'d1a',doc:1,nav:'1. Osnovni podatki',title:'Osnovni podatki',ct:'1. Osnovni podatki',blocks:[
+   {t:'why',text:'Prosimo, da vprašalnik izpolnite pred prvo obravnavo. Če odgovora ne poznate, napišite »ne vem«.'},
+   {t:'note',html:'<b>Pomembno:</b> Za varno, strokovno in vam prilagojeno fizioterapevtsko obravnavo na vprašanja odgovorite po svojem najboljšem poznavanju stanja. Če označite DA, po možnosti dopišite pojasnilo.'},
+   {t:'fields',f:FIELDS}]},
+ {id:'d1b',doc:1,nav:'2. Razlog za obisk',title:'Kaj vas je pripeljalo k nam?',ct:'2. Razlog za obisk',blocks:[
+   {t:'text',k:'tezava',multi:1,req:1,label:'Glavna težava, omejitev, bolečina oz. drugi razlogi za obisk:',why:'Opišite s svojimi besedami, tako kot bi povedali prijatelju.'},
+   {t:'text',k:'trajanje',req:1,label:'Kako dolgo so težave oziroma simptomi prisotni?'},
+   {t:'pick',k:'zacetek',req:1,label:'Kako so se težave začele?',opts:['nenadoma','postopno','po poškodbi / dogodku','ne vem']}]},
+ {id:'d1c',doc:1,nav:'3. Dosedanja diagnostika',title:'Dosedanja diagnostika in obravnava',ct:'3. Dosedanja diagnostika in obravnava',blocks:[
+   Y('slik','Ali je bila opravljena slikovna diagnostika (RTG, UZ, MR, CT ali drugo)?',{h:'Če imate izvide, jih prinesite na prvi obisk.',ph:'Katera, kdaj, kaj je pokazala'}),
+   Y('spec','Ali ste bili zaradi trenutne težave ali poškodbe že pregledani pri zdravniku specialistu?',{ph:'Pri katerem specialistu, kdaj, kaj je svetoval'}),
+   Y('fizio','Ali ste bili zaradi iste ali podobne težave že fizioterapevtsko obravnavani?',{h:'Kaj je pomagalo in kaj ne - to prihrani čas.',ph:'Kdaj, kje, kaj je pomagalo'}),
+   Y('inj','Ali ste zaradi sedanje težave prejeli injekcijo, blokado ali drug poseg?',{ph:'Kateri poseg in kdaj'})]},
+ {id:'d1d',doc:1,nav:'4. Splošno zdravje',title:'Splošno zdravje',ct:'4. Splošno zdravje in varnostni podatki',blocks:[
+   {t:'note',html:'Pri posameznih postopkih so nekatera stanja razlog za previdnost, prilagoditev ali odložitev obravnave. O vsaki spremembi zdravstvenega stanja obvestite fizioterapevta.'},
+   Y('zdrav','Ali se trenutno počutite zdravi? (Če NE, pojasnite.)',{detOn:'ne',h:'Ob prehladu, vročini ali okužbi je termin včasih bolje prestaviti.',ph:'Kaj vas trenutno pesti'}),
+   Y('kron','Ali imate oziroma ste v preteklosti imeli kronično bolezen ali pomembnejše zdravstveno stanje?',{h:'Npr. sladkorna bolezen, visok krvni tlak, astma, revmatska bolezen.',ph:'Katero, od kdaj'}),
+   Y('spec2','Ali se zaradi katerega koli zdravstvenega stanja zdravite pri zdravniku specialistu?',{ph:'Zaradi česa, pri katerem specialistu'}),
+   Y('zdr','Ali redno ali občasno jemljete zdravila ali prehranska dopolnila?',{ph:'Imena in odmerki, če jih poznate'}),
+   Y('alerg','Ali imate znane alergije ali ste že imeli neželeno reakcijo na zdravilo, obliž, kovino ali lateks?',{h:'Pomembno pri tejpingu, elektrodah in rokavicah.',ph:'Na kaj in kakšna je bila reakcija'})]},
+ {id:'d1e',doc:1,nav:'4. Kri, operacije, vsadki',title:'Kri, operacije in vsadki',ct:'',blocks:[
+   Y('tromb','Ali ste kdaj imeli trombozo, pljučno embolijo ali drugo žilno zaporo?',{ph:'Kaj in kdaj'}),
+   Y('antik','Ali jemljete zdravila proti strjevanju krvi ali zdravila, ki vplivajo na delovanje trombocitov?',{h:'Npr. zdravila za redčenje krvi ali aspirin. Pomembno pri suhem igljanju in globoki masaži.',ph:'Katero zdravilo'}),
+   Y('krv','Ali imate motnjo strjevanja krvi ali se vam pogosto pojavljajo nepojasnjene modrice oziroma krvavitve?'),
+   Y('oper','Ali ste bili kdaj operirani? (Navedite poseg in leto.)',{ph:'Poseg in leto'}),
+   Y('vsad','Ali imate vsadek, sklepno protezo, kovinski material ali drug medicinski pripomoček v telesu?',{h:'Pomembno pri elektroterapiji in udarnih valovih.',ph:'Kaj in kje'}),
+   Y('elek','Ali imate srčni spodbujevalnik, vsajeni kardioverter-defibrilator (ICD), infuzijsko črpalko ali drug elektronski vsadek?',{h:'Pri teh vsadkih elektroterapija ni dovoljena.',ph:'Kateri vsadek',red:1})]},
+ {id:'d1f',doc:1,nav:'4. Posebna stanja',title:'Posebna stanja',ct:'4. Splošno zdravje - nadaljevanje',blocks:[
+   Y('nos','Ali ste noseči oziroma obstaja možnost nosečnosti?',{show:notMale,h:'Nekateri položaji in postopki takrat niso primerni.',ph:'Teden nosečnosti, če ga poznate'}),
+   Y('doj','Ali trenutno dojite?',{show:notMale}),
+   Y('rak','Ali ste se kdaj zdravili zaradi rakave oziroma druge maligne bolezni?',{ph:'Katere, kdaj, ali je zdravljenje zaključeno'}),
+   Y('epi','Ali ste kdaj doživeli epileptični napad oziroma imate diagnosticirano epilepsijo?',{ph:'Kdaj zadnjič'}),
+   Y('botox','Ali ste kdaj prejeli botulinski toksin (botoks)? (Navedite namen in datum zadnje aplikacije.)',{ph:'Namen in datum zadnje aplikacije'}),
+   Y('obc','Ali imate zmanjšan / spremenjen občutek, odrevenelost, mravljinčenje ali drugo motnjo občutenja?',{ph:'Kje in od kdaj'}),
+   Y('okuz','Ali imate oziroma ste se v preteklosti zdravili zaradi okužbe, zaradi katere so potrebni posebni zaščitni ukrepi (npr. MRSA, bakterije ESBL, hepatitis ali tuberkuloza)?',{ph:'Katere in kdaj'})]},
+ {id:'d1g',doc:1,nav:'5. Potrditev podatkov',title:'Še dve vprašanji in potrditev',ct:'',blocks:[
+   Y('noc','Ali ste v zadnjem času brez pojasnila izgubili telesno maso, imeli nočno potenje ali izrazito nočno bolečino, ki se ne spreminja s položajem?',{h:'Redko, a pomembno. Če velja, to preverim najprej.',ph:'Kaj in od kdaj',red:1}),
+   Y('vec','Ali obstaja še kaj, kar bi moral fizioterapevt vedeti za varno izvedbo obravnave?',{ph:'Karkoli se vam zdi pomembno'}),
+   {t:'h',text:'5. Potrditev podatkov'},
+   {t:'check',k:'potrdi',req:1,label:'Potrjujem, da so navedeni podatki po mojem najboljšem vedenju točni in popolni. Fizioterapevta bom obvestil/-a o pomembnih spremembah zdravstvenega stanja, morebitni nosečnosti, spremembah pri jemanju zdravil in drugih okoliščinah, ki bi lahko vplivale na varnost obravnave.'},
+   {t:'rep'},
+   {t:'sign',k:'d1',who:'Podpis pacienta'}]},
+ {id:'d2',doc:2,nav:'Privolitev',title:'Privolitev v fizioterapevtsko obravnavo',ct:'',blocks:[
+   {t:'note',html:'<b>To privolitev zdaj samo preberete.</b> Podpiševa jo skupaj na terminu, potem ko vam pojasnim ugotovitve pregleda in predlagano obravnavo - tako zahteva tudi besedilo samo.'},
+   {t:'pdata'},
+   {t:'h',text:'Izjava pacienta'},
+   {t:'stmt'},
+   {t:'note',tone:'amber',html:'<b>Zastopanje:</b> Kadar pacient v skladu z veljavnimi predpisi ni sposoben samostojno privoliti, privolitev poda oseba, ki je po zakonu upravičena odločati v njegovem imenu.'},
+   {t:'check',k:'privPrebrano',req:1,label:'Privolitev sem prebral/-a. Podpisal/-a jo bom na terminu, ko mi fizioterapevt pojasni ugotovitve pregleda.'},
+   {t:'later'}]},
+ {id:'d3',doc:3,nav:'Zasebnost in fotografije',title:'Vaši podatki in fotografije',ct:'',blocks:[
+   {t:'why',text:'Vaše zdravstvene podatke varujem kot zaupne. Tukaj vidite, kaj z njimi naredim, in sami izberete, kaj dovolite.'},
+   {t:'info',h:'Kaj se zgodi z vašimi podatki',html:`<p>Uporabim jih samo za vašo obravnavo in obveščanje o terminih. Shranjeni so šifrirano v EU, vidim jih samo jaz (in sodelavec, če vas prevzame). Hranim jih toliko časa, kot zakon določa za zdravstveno dokumentacijo. Imate pravico do vpogleda, kopije in popravka.</p>`},
+   {t:'toggle',k:'doc',lock:1,sub:'Po zakonu za zdravstvene delavce - soglasje ni potrebno.'},
+   {t:'toggle',k:'progress',sub:'Za spremljanje napredka. Vidi jih samo fizioterapevt.'},
    {t:'toggle',k:'edu',sub:'Brez obraza in drugih prepoznavnih znakov.'},
-   {t:'toggle',k:'social',sub:'Pred vsako objavo te še enkrat vprašam.'},
-   {t:'toggle',k:'remind',sub:'Lahko kadar koli izklopiš.'},
-   {t:'info',html:`<p style="font-size:.9em">Soglasja so prostovoljna, obravnava ni odvisna od njih. Vsako lahko prekličeš z enim mailom.</p>`},
-   {t:'sign',k:'d3'}]}
+   {t:'toggle',k:'social',sub:'Pred vsako objavo vas še enkrat vprašam.'},
+   {t:'toggle',k:'remind',sub:'Kadar koli lahko izklopite.'},
+   {t:'info',html:`<p style="font-size:.92em">Soglasja so prostovoljna, obravnava ni odvisna od njih. Vsako lahko prekličete z enim mailom.</p>`},
+   {t:'sign',k:'d3',who:'Podpis pacienta'}]}
 ];
-const npC=v=>v>=7?'#b3261e':v>=4?'#a35f00':'#0e7490';
+const YN=FLOW.flatMap(s=>s.blocks).filter(b=>b.t==='yn');
 
-/* validacija */
-function blockOk(b){ if(b.t==='yn') return !!S.yn[b.k]; if(b.t==='check'&&b.req) return !!S[b.k]; if(b.t==='sign') return !!S.sig[b.k]; return true; }
+/* ===================== VALIDACIJA ===================== */
+const vis=b=>!b.show||b.show();
+const filled=v=>!!String(v??'').trim();
+function blockOk(b){ if(!vis(b)) return true;
+  switch(b.t){ case 'yn': return !!S.yn[b.k]; case 'sign': return !!S.sig[b.k];
+   case 'check': return !b.req||!!S[b.k]; case 'text': case 'pick': return !b.req||filled(S[b.k]);
+   case 'fields': return b.f.every(f=>!f.req||filled(S[f.k])); } return true; }
+const isReq=b=>vis(b)&&(b.t==='yn'||b.t==='sign'||b.t==='fields'||((b.t==='check'||b.t==='text'||b.t==='pick')&&b.req));
 const secOk=s=>s.blocks.every(blockOk);
-const needs=s=>s.blocks.some(b=>b.t==='yn'||(b.t==='check'&&b.req)||b.t==='sign');
+const needs=s=>s.blocks.some(isReq);
 const allOk=()=>FLOW.every(secOk);
-function pct(){ let n=0,d=0; FLOW.forEach(s=>s.blocks.forEach(b=>{ if(b.t==='yn'||(b.t==='check'&&b.req)||b.t==='sign'){d++; if(blockOk(b)) n++;} })); return d?Math.round(n/d*100):0; }
+function pct(){ let n=0,d=0; FLOW.forEach(s=>s.blocks.forEach(b=>{ if(isReq(b)){d++; if(blockOk(b)) n++;} })); return d?Math.round(n/d*100):0; }
+const hit=b=>S.yn[b.k]===(b.detOn||'da');
 
-/* generični izris bloka (A in C) */
+/* ===================== IZRIS BLOKOV (A, delno C) ===================== */
+function fieldHTML(f){
+  if(f.pick) return `<div class="b-field"><span class="b-lbl">${f.label}</span><div class="chips">${f.pick.map(o=>`<button type="button" class="chip ${S[f.k]===o?'on':''}" aria-pressed="${S[f.k]===o}" data-pick="${f.k}" data-v="${o}">${o}</button>`).join('')}</div></div>`;
+  return `<div class="b-field"><label for="f-${f.k}">${f.label}${f.rez?'<span class="rez">iz rezervacije</span>':''}</label><input type="text" id="f-${f.k}" data-k="${f.k}" value="${esc(S[f.k])}" placeholder="${f.ph||''}" autocomplete="off"></div>`; }
+function stmtHTML(gl=true){ return `<ol class="stmts">${STMTS.map(s=>`<li>${s[0]}${gl?`<span class="gl">${s[1]}</span>`:''}</li>`).join('')}</ol>`; }
+function laterHTML(){ return `<div class="later"><b>Podpis na terminu</b><div class="ln"><span>Kraj in datum</span><span>${KRAJ}, ${fS(APPT)}</span></div><div class="ln"><span>Podpis pacienta</span><span>na tablici v ordinaciji</span></div><div class="ln"><span>Podpis izvajalca</span><span>Matej Ipavec</span></div></div>`; }
+function repHTML(){ return `<label class="b-check"><input type="checkbox" data-check="vImenu" ${S.vImenu?'checked':''}><span>Vprašalnik izpolnjujem v imenu pacienta (po potrebi)</span></label>${S.vImenu?`<div class="b-field" style="margin-top:0"><label for="f-zastopnik">Ime in priimek osebe, ki izpolnjuje, ter razmerje do pacienta</label><input type="text" id="f-zastopnik" data-k="zastopnik" value="${esc(S.zastopnik)}"></div>`:''}`; }
+function pdataHTML(){ return `<div class="b-info"><h4>Podatki o pacientu in obravnavi</h4><p>${esc(S.name)}, roj. ${esc(S.born)}<br><span style="opacity:.8">Razlog oziroma področje obravnave: dopolni fizioterapevt na terminu</span></p></div>`; }
 function bHTML(b){
+  if(!vis(b)) return '';
   switch(b.t){
   case 'info': return `<div class="b-info">${b.h?`<h4>${b.h}</h4>`:''}${b.html}</div>`;
-  case 'why': return `<div class="b-why">${b.text}</div>`;
+  case 'why': return `<p class="b-why">${b.text}</p>`;
+  case 'note': return `<div class="note ${b.tone||''}">${b.html}</div>`;
+  case 'h': return `<h3 class="subh">${b.text}</h3>`;
+  case 'fields': return b.f.map(fieldHTML).join('');
   case 'text': return `<div class="b-field"><label for="f-${b.k}">${b.label}</label>${b.why?`<div class="b-hint">${b.why}</div>`:''}${b.multi?`<textarea id="f-${b.k}" data-k="${b.k}">${esc(S[b.k])}</textarea>`:`<input type="text" id="f-${b.k}" data-k="${b.k}" value="${esc(S[b.k])}">`}</div>`;
-  case 'chips': return `<div class="b-field"><span class="b-lbl">${b.label}</span><div class="chips">${b.opts.map(o=>`<button type="button" class="chip ${S[b.k].includes(o)?'on':''}" aria-pressed="${S[b.k].includes(o)}" data-chip="${b.k}" data-v="${o}">${o}</button>`).join('')}</div></div>`;
-  case 'scale': return `<div class="b-field"><label for="f-nprs">${b.label}</label><div class="scale"><input type="range" id="f-nprs" min="0" max="10" value="${S.nprs}" data-scale="1"><span class="scaleV" style="background:${npC(S.nprs)}">${S.nprs}</span></div></div>`;
-  case 'select': return `<div class="b-field"><label for="f-${b.k}">${b.label}</label><select id="f-${b.k}" data-k="${b.k}">${b.opts.map(o=>`<option ${S[b.k]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;
-  case 'yn': return `<div class="yn"><div class="q"><span>${b.q}</span><span class="seg" role="group" aria-label="${b.q}"><button type="button" class="${S.yn[b.k]==='da'?'on':''}" data-yn="${b.k}" data-v="da" aria-pressed="${S.yn[b.k]==='da'}">Da</button><button type="button" class="${S.yn[b.k]==='ne'?'on':''}" data-yn="${b.k}" data-v="ne" aria-pressed="${S.yn[b.k]==='ne'}">Ne</button></span></div><div class="hint">${b.h}</div>${S.yn[b.k]==='da'?`<div class="det b-field" style="margin:8px 0 0"><input type="text" aria-label="Podrobnosti" placeholder="Na kratko: kaj, kdaj, kako se zdraviš" data-det="${b.k}" value="${esc(S.ynDet[b.k]||'')}"></div>`:''}</div>`;
+  case 'pick': return `<div class="b-field"><span class="b-lbl">${b.label}</span><div class="chips">${b.opts.map(o=>`<button type="button" class="chip ${S[b.k]===o?'on':''}" aria-pressed="${S[b.k]===o}" data-pick="${b.k}" data-v="${o}">${o}</button>`).join('')}</div></div>`;
+  case 'yn': { const v=S.yn[b.k]; return `<div class="yn"><div class="qt">${b.q}</div>${b.h?`<div class="hint">${b.h}</div>`:''}<div class="seg" role="group" aria-label="Odgovor">${['da','ne'].map(x=>`<button type="button" class="${v===x?'on':''}" data-yn="${b.k}" data-v="${x}" aria-pressed="${v===x}">${x==='da'?'Da':'Ne'}</button>`).join('')}</div>${hit(b)?`<div class="det"><input type="text" class="inp" aria-label="Pojasnilo" placeholder="${b.ph||'Pojasnilo / podrobnosti'}" data-det="${b.k}" value="${esc(S.det[b.k]||'')}"></div>`:''}</div>`; }
   case 'check': return `<label class="b-check"><input type="checkbox" data-check="${b.k}" ${S[b.k]?'checked':''}><span>${b.label}</span></label>`;
-  case 'flags': return `<div>${FLAGS.map((f,i)=>`<label class="b-check" style="padding:8px 0"><input type="checkbox" data-flag="${i}" ${S.flags.includes(i)?'checked':''}><span>${f}</span></label>`).join('')}</div>`;
+  case 'rep': return repHTML();
+  case 'pdata': return pdataHTML();
+  case 'stmt': return stmtHTML();
+  case 'later': return laterHTML();
   case 'toggle': return `<div class="tog"><div class="t">${CLBL[b.k]}<small>${b.sub}</small></div><button type="button" class="sw2 ${S.c[b.k]?'on':''}" ${b.lock?'disabled':''} data-tog="${b.k}" aria-pressed="${S.c[b.k]}" aria-label="${CLBL[b.k]}"></button></div>`;
-  case 'sign': return sigHTML(b.k);
-  } return '';
-}
-function sigHTML(k){ return `<div class="sig ${S.sig[k]?'done':''}" data-sigwrap="${k}"><span class="flag">${S.sig[k]?'Podpisano':'Podpiši tukaj'}</span><div class="b-lbl">Podpis s prstom ali miško</div>
-  <div class="sigPad" data-sig="${k}"><div class="base"></div><div class="ph" ${S.sig[k]?'hidden':''}>Podpiši se tukaj</div><canvas aria-label="Polje za podpis"></canvas></div>
-  <div class="sigMeta"><span>${esc(S.name)} - ${TODAY.toLocaleDateString('sl-SI')}</span><button type="button" class="lnk" data-clear="${k}">Pobriši</button></div></div>`; }
+  case 'sign': return sigHTML(b.k,b.who,`${KRAJ}, ${fS(TODAY)} - ${esc(S.name)}`);
+  } return ''; }
+function sigHTML(k,who,meta){ return `<div class="sig ${S.sig[k]?'done':''}" data-sigwrap="${k}"><span class="flag">${S.sig[k]?'Podpisano':'Podpišite tukaj'}</span><div class="b-lbl">${who||'Podpis'} <span style="font-weight:400;opacity:.75">- s prstom ali miško</span></div>
+  <div class="sigPad" data-sig="${k}"><div class="base"></div><div class="ph" ${S.sig[k]?'hidden':''}>Podpišite se tukaj</div><canvas aria-label="Polje za podpis"></canvas></div>
+  <div class="sigMeta"><span>${meta||''}</span><button type="button" class="lnk" data-clear="${k}">Pobriši</button></div></div>`; }
 function initSigs(root){ root.querySelectorAll('.sigPad').forEach(pad=>{
   const k=pad.dataset.sig, cv=pad.querySelector('canvas'), ph=pad.querySelector('.ph'), r=pad.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
   if(!r.width) return;
   cv.width=r.width*dpr; cv.height=r.height*dpr; const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
-  ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#14306b';
+  ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#123a6b';
   if(S.sig[k]){ const im=new Image(); im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height); im.src=S.sig[k]; }
   let on=false,last=null; const pos=e=>{const b=cv.getBoundingClientRect(); return {x:e.clientX-b.left,y:e.clientY-b.top};};
   cv.addEventListener('pointerdown',e=>{on=true;last=pos(e);cv.setPointerCapture(e.pointerId);ph.hidden=true;e.preventDefault();});
@@ -514,19 +635,16 @@ function initSigs(root){ root.querySelectorAll('.sigPad').forEach(pad=>{
   cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end); cv.addEventListener('pointerleave',end);
 });}
 
-/* skupni dogodki */
+/* ===================== SKUPNI DOGODKI ===================== */
 let VAR='A';
 function after(re){ if(VAR==='A'){ re?aRender(true):aSync(); } else if(VAR==='C'){ re?cRender(true):cToc(); } else bSync(); }
 function onInput(e){ const t=e.target;
-  if(t.dataset.k!==undefined){ S[t.dataset.k]=t.value; }
-  if(t.dataset.scale){ S.nprs=+t.value; const v=t.parentNode.querySelector('.scaleV'); if(v){v.textContent=t.value; v.style.background=npC(S.nprs);} }
-  if(t.dataset.det){ S.ynDet[t.dataset.det]=t.value; } }
+  if(t.dataset.k!==undefined){ S[t.dataset.k]=t.value; after(false); }
+  if(t.dataset.det){ S.det[t.dataset.det]=t.value; if(VAR==='C') t.classList.toggle('need',!t.value.trim()&&hit(YN.find(b=>b.k===t.dataset.det))); } }
 function onChange(e){ const t=e.target;
-  if(t.dataset.check){ S[t.dataset.check]=t.checked; after(false); }
-  if(t.dataset.flag!==undefined){ const i=+t.dataset.flag; S.flags=t.checked?[...new Set([...S.flags,i])]:S.flags.filter(x=>x!==i); after(false); }
-  if(t.dataset.k!==undefined){ S[t.dataset.k]=t.value; } }
+  if(t.dataset.check){ S[t.dataset.check]=t.checked; after(t.dataset.check==='vImenu'); } }
 function onCommon(b){
-  if(b.dataset.chip){ const k=b.dataset.chip,v=b.dataset.v; S[k]=S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v]; b.classList.toggle('on'); b.setAttribute('aria-pressed',S[k].includes(v)); return true; }
+  if(b.dataset.pick){ const k=b.dataset.pick; S[k]=b.dataset.v; after(true); return true; }
   if(b.dataset.yn){ S.yn[b.dataset.yn]=b.dataset.v; after(true); return true; }
   if(b.dataset.tog && !b.disabled){ const k=b.dataset.tog; S.c[k]=!S.c[k]; b.classList.toggle('on'); b.setAttribute('aria-pressed',S.c[k]); return true; }
   if(b.dataset.clear){ S.sig[b.dataset.clear]=null; after(true); return true; }
@@ -534,7 +652,7 @@ function onCommon(b){
 ['vA','vB','vC'].forEach(id=>{ const el=document.getElementById(id); el.addEventListener('input',onInput); el.addEventListener('change',onChange); });
 
 function consentSummary(){ const m={progress:'kartoteka',edu:'izobraževanje',social:'objava',remind:'opomniki'}; const a=Object.keys(m).filter(k=>S.c[k]).map(k=>m[k]); return a.length?a.join(', '):'samo obravnava'; }
-function doneText(){ return `Dokumenti so oddani in varno shranjeni. Na <b>${esc(S.email)}</b> si dobila varno povezavo do kopij. Pred terminom bom pregledal tvoje odgovore, da bo najin čas namenjen tebi.`; }
+function doneText(){ return `Vprašalnik in soglasja so oddani in varno shranjeni. Na <b>${esc(S.email)}</b> ste dobili varno povezavo do kopij. Odgovore preberem pred terminom, privolitev pa podpiševa skupaj na terminu.`; }
 
 /* ===================== A - WIZARD ===================== */
 const A_ST=[...FLOW.map(s=>({sec:s})),{review:1},{done:1}];
@@ -545,10 +663,12 @@ function aRender(keep){
   document.getElementById('aName').textContent=s.sec?(s.sec.doc?DOCS[s.sec.doc]:s.sec.nav):s.review?'Pregled in oddaja':'Hvala';
   document.getElementById('aNum').textContent='Korak '+(aI+1)+' od '+A_ST.length;
   let h='';
-  if(s.sec){ const sec=s.sec; h=(sec.doc?`<span class="docTag">Dokument ${sec.doc} od 3</span>`:'')+`<h2>${sec.title}</h2>`+sec.blocks.map(bHTML).join(''); }
-  else if(s.review){ h=`<h2>Vse je pripravljeno</h2><p>Preveri in oddaj. Po oddaji ti na <b>${esc(S.email)}</b> pošljem varno povezavo do kopij.</p>`+
-    [1,2,3].map(d=>{ const ok=FLOW.filter(x=>x.doc===d).every(secOk); return `<div class="b-info" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span><b>${DOCS[d]}</b>${d===3?`<br><span style="font-size:14px;color:var(--a-muted)">Soglasja: ${consentSummary()}</span>`:''}</span><span style="font-weight:700;color:${ok?'var(--a-go)':'#b3261e'}">${ok?'Podpisano':'Manjka'}</span></div>`; }).join(''); }
-  else { h=`<div style="text-align:center;padding-top:20px"><div style="width:78px;height:78px;border-radius:50%;background:var(--a-soft);color:var(--a-go);display:grid;place-items:center;margin:0 auto 14px"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div><h2>Hvala, Ana!</h2><p>${doneText()}</p></div><div class="appt"><b>Se vidiva</b><br>${fD(APPT)} ob 17:00<br>Neubergerjeva 3, Ljubljana</div>`; }
+  if(s.sec){ const sec=s.sec, ds=FLOW.filter(x=>x.doc===sec.doc), di=ds.indexOf(sec);
+    h=(sec.doc?`<span class="docTag">Dokument ${sec.doc} od 3${ds.length>1?' - del '+(di+1)+' od '+ds.length:''}</span>`:'')+`<h2>${sec.title}</h2>`+sec.blocks.map(bHTML).join(''); }
+  else if(s.review){ h=`<h2>Vse je pripravljeno</h2><p>Preverite in oddajte. Po oddaji vam na <b>${esc(S.email)}</b> pošljem varno povezavo do kopij.</p>`+
+    [1,2,3].map(d=>{ const ok=FLOW.filter(x=>x.doc===d).every(secOk); const lab=d===2?(ok?'Prebrano':'Ni prebrano'):(ok?'Podpisano':'Manjka');
+      return `<div class="b-info" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span><b>${DOCS[d]}</b>${d===2?`<br><span style="font-size:14px;color:var(--a-muted)">Podpis skupaj na terminu</span>`:''}${d===3?`<br><span style="font-size:14px;color:var(--a-muted)">Soglasja: ${consentSummary()}</span>`:''}</span><span style="font-weight:700;color:${ok?'var(--a-go)':'#b3261e'}">${lab}</span></div>`; }).join(''); }
+  else { h=`<div style="text-align:center;padding-top:20px"><div style="width:78px;height:78px;border-radius:50%;background:var(--a-soft);color:var(--a-go);display:grid;place-items:center;margin:0 auto 14px"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div><h2>Hvala, Ana!</h2><p>${doneText()}</p></div><div class="appt"><b>Se vidiva</b><br>${fD(APPT)} ob 17:00<br>Neubergerjeva ulica 3, Ljubljana</div>`; }
   body.innerHTML=h;
   const nav=document.getElementById('aNav'); nav.innerHTML='';
   if(aI>0 && !s.done){ const b=document.createElement('button'); b.className='btn sec'; b.textContent='Nazaj'; b.onclick=()=>{aI--;aRender();}; nav.appendChild(b); }
@@ -564,32 +684,38 @@ document.getElementById('vA').addEventListener('click',e=>{ const b=e.target.clo
 
 /* ===================== B - POGOVOR ===================== */
 const CHAT=[]; FLOW.forEach(sec=>{ CHAT.push({t:'sec',sec}); sec.blocks.forEach(b=>CHAT.push({...b,sec})); }); CHAT.push({t:'end'});
-const isStop=it=>['sec','text','chips','scale','select','yn','check','flags','sign','end'].includes(it.t)||(it.t==='toggle'&&!it.lock);
+const isStop=it=>vis(it)&&((it.t==='sec'&&!it.sec.doc)||['fields','text','pick','yn','check','rep','sign','end'].includes(it.t)||(it.t==='toggle'&&!it.lock));
 let bI=0, bSub=null, bDone=false; const bHist=[];
 function botHTML(it){
+  if(!vis(it)) return '';
   switch(it.t){
-  case 'sec': return it.sec.doc?`<div class="div">Dokument ${it.sec.doc} od 3 - ${DOCS[it.sec.doc]}</div>`:`<div class="div">${it.sec.nav}</div>`;
+  case 'sec': return `<div class="div">${it.sec.doc?DOCNO[it.sec.doc]+' - '+it.sec.nav:it.sec.nav}</div>`;
   case 'info': return `<div class="msg bot">${it.h?`<h4>${it.h}</h4>`:''}${it.html}</div>`;
   case 'why': return `<div class="msg bot">${it.text}</div>`;
+  case 'note': return `<div class="msg bot note ${it.tone||''}">${it.html}</div>`;
+  case 'h': return `<div class="div">${it.text}</div>`;
+  case 'fields': return `<div class="msg bot">Najprej osnovni podatki. Nekaj sem jih že prepisal iz vaše rezervacije - prosim, preverite in dopolnite.</div>`;
   case 'text': return `<div class="msg bot">${it.label}${it.why?`<div class="hint">${it.why}</div>`:''}</div>`;
-  case 'chips': case 'scale': case 'select': return `<div class="msg bot">${it.label}</div>`;
-  case 'yn': return `<div class="msg bot"><b>${it.q}?</b><div class="hint">${it.h}</div></div>`;
-  case 'check': return `<div class="msg bot">Prosim, potrdi:<br><i>"${it.label}"</i></div>`;
-  case 'flags': return `<div class="msg bot">Ali kaj od tega velja zate? Označi vse, kar velja.</div>`;
+  case 'pick': return `<div class="msg bot">${it.label}</div>`;
+  case 'yn': return `<div class="msg bot"><b>${it.q}</b>${it.h?`<div class="hint">${it.h}</div>`:''}</div>`;
+  case 'check': return `<div class="msg bot">Prosim, potrdite:<br><i>"${it.label}"</i></div>`;
+  case 'rep': return `<div class="msg bot">Izpolnjujete vprašalnik zase ali v imenu nekoga drugega (npr. otroka)?</div>`;
+  case 'pdata': return `<div class="msg bot">Privolitev velja za: <b>${esc(S.name)}</b>, roj. ${esc(S.born)}. Razlog oziroma področje obravnave dopolnim na terminu.</div>`;
+  case 'stmt': return `<div class="msg bot"><h4>Izjava pacienta</h4>${stmtHTML()}</div>`;
+  case 'later': return `<div class="msg bot">Hvala. Privolitev podpiševa skupaj na terminu (${fS(APPT)}), na tablici v ordinaciji - vi in jaz.</div>`;
   case 'toggle': return `<div class="msg bot"><b>${CLBL[it.k]}</b>${it.lock?' - to je del obravnave.':'?'}<div class="hint">${it.sub}</div></div>`;
-  case 'sign': return `<div class="msg bot">Super. Prosim, podpiši ${it.sec.doc===1?'privolitev':it.sec.doc===2?'vprašalnik':'soglasja'} s prstom.</div>`;
-  case 'end': return `<div class="msg bot">To je vse, Ana. Hvala! Ko oddaš, ti na mail pošljem varno povezavo do kopij vseh treh dokumentov.</div>`;
+  case 'sign': return `<div class="msg bot">Prosim, podpišite ${it.sec.doc===1?'vprašalnik':'soglasja'} s prstom.</div>`;
+  case 'end': return `<div class="msg bot">To je vse, Ana. Hvala! Ko oddate, vam na mail pošljem varno povezavo do kopij.</div>`;
   } return ''; }
 function meHTML(it){
   switch(it.t){
   case 'sec': return `<div class="msg me">${it.sec.id==='w'?'Začnimo':'Razumem'}</div>`;
+  case 'fields': return `<div class="msg me">${it.f.filter(f=>filled(S[f.k])).map(f=>esc(S[f.k])).join('<br>')}</div>`;
   case 'text': return `<div class="msg me">${esc(S[it.k])||'-'}</div>`;
-  case 'chips': return `<div class="msg me">${esc(S[it.k].join(', ')||'-')}</div>`;
-  case 'scale': return `<div class="msg me">${S.nprs} od 10</div>`;
-  case 'select': return `<div class="msg me">${esc(S[it.k])}</div>`;
-  case 'yn': return `<div class="msg me">${S.yn[it.k]==='da'?'Da'+(S.ynDet[it.k]?' - '+esc(S.ynDet[it.k]):''):'Ne'}</div>`;
-  case 'check': return `<div class="msg me">Potrjujem</div>`;
-  case 'flags': return `<div class="msg me">${S.flags.length?S.flags.map(i=>FLAGS[i]).join('; '):'Nič od tega'}</div>`;
+  case 'pick': return `<div class="msg me">${esc(S[it.k])||'-'}</div>`;
+  case 'yn': { const v=S.yn[it.k]; return `<div class="msg me">${v==='da'?'Da':'Ne'}${hit(it)&&S.det[it.k]?' - '+esc(S.det[it.k]):''}</div>`; }
+  case 'check': return `<div class="msg me">${it.k==='privPrebrano'?'Prebral/-a sem':'Potrjujem'}</div>`;
+  case 'rep': return `<div class="msg me">${S.vImenu?'V imenu pacienta: '+esc(S.zastopnik):'Izpolnjujem zase'}</div>`;
   case 'toggle': return `<div class="msg me">${S.c[it.k]?'Dovolim':'Ne dovolim'}</div>`;
   case 'sign': return `<div class="msg me">${S.sig[it.k]?`<img src="${S.sig[it.k]}" alt="Moj podpis">`:'Podpisano'}</div>`;
   } return ''; }
@@ -599,70 +725,91 @@ function bRender(){
   for(let i=0;i<=lim && i<CHAT.length;i++){ const it=CHAT[i]; h+=botHTML(it); if(i<bI && isStop(it)) h+=meHTML(it); }
   if(bDone) h+=`<div class="msg me">Oddaj dokumente</div><div class="msg bot"><b>Hvala, Ana!</b><p>${doneText()}</p><p>Se vidiva ${fD(APPT)} ob 17:00.</p></div>`;
   log.innerHTML=h;
-  document.getElementById('bPc').textContent=(bDone?100:Math.round(bI/(CHAT.length-1)*100))+' %';
+  document.getElementById('bPc').textContent=(bDone?100:pct())+' %';
   bComp(); requestAnimationFrame(()=>{ log.scrollTop=log.scrollHeight; });
 }
 function bComp(){
   const c=document.getElementById('bComp'), it=CHAT[bI]; let h='';
   const undo=bHist.length&&!bDone?`<button type="button" class="undo" data-b="undo">Popravi prejšnji odgovor</button>`:'';
   if(bDone){ c.innerHTML=`<div class="qr"><button type="button" class="qb" data-b="restart">Znova (demo)</button><button type="button" class="qb fill" data-b="crm">Poglej Matejev CRM</button></div>`; return; }
+  const send=(dis)=>`<div class="qr" style="margin-top:8px"><button type="button" class="qb fill" data-b="next" id="bSend" ${dis?'disabled':''}>Pošlji</button></div>`;
   switch(it.t){
   case 'sec': h=`<div class="qr"><button type="button" class="qb fill" data-b="next">${it.sec.id==='w'?'Začnimo':'Razumem, naprej'}</button></div>`; break;
-  case 'text': h=`<textarea class="inp ta" data-k="${it.k}" aria-label="${it.label}">${esc(S[it.k])}</textarea><div class="qr"><button type="button" class="qb fill" data-b="next">Pošlji</button></div>`; break;
-  case 'chips': h=`<div class="chips" style="margin-bottom:10px">${it.opts.map(o=>`<button type="button" class="chip ${S[it.k].includes(o)?'on':''}" data-chip="${it.k}" data-v="${o}" aria-pressed="${S[it.k].includes(o)}">${o}</button>`).join('')}</div><div class="qr"><button type="button" class="qb fill" data-b="next">Pošlji</button></div>`; break;
-  case 'scale': h=`<div class="scale" style="margin-bottom:10px"><input type="range" min="0" max="10" value="${S.nprs}" data-scale="1" aria-label="Jakost bolečine"><span class="scaleV" style="background:${npC(S.nprs)}">${S.nprs}</span></div><div class="qr"><button type="button" class="qb fill" data-b="next">Pošlji</button></div>`; break;
-  case 'select': h=`<div class="qr">${it.opts.map(o=>`<button type="button" class="qb ${S[it.k]===o?'fill':''}" data-b="sel" data-v="${o}">${o}</button>`).join('')}</div>`; break;
-  case 'yn': h=bSub===it.k?`<input type="text" class="inp" data-det="${it.k}" placeholder="Na kratko: kaj, kdaj, kako se zdraviš" aria-label="Podrobnosti" value="${esc(S.ynDet[it.k]||'')}"><div class="qr"><button type="button" class="qb fill" data-b="next">Pošlji</button></div>`
-      :`<div class="qr"><button type="button" class="qb" data-b="yn" data-v="da">Da</button><button type="button" class="qb fill" data-b="yn" data-v="ne">Ne</button></div>`; break;
-  case 'check': h=`<div class="qr"><button type="button" class="qb fill" data-b="check">Potrjujem</button></div>`; break;
-  case 'flags': h=`<div>${FLAGS.map((f,i)=>`<label class="chk"><input type="checkbox" data-flag="${i}" ${S.flags.includes(i)?'checked':''}><span>${f}</span></label>`).join('')}</div><div class="qr"><button type="button" class="qb fill" data-b="next" id="bFlagBtn">${S.flags.length?'Pošlji':'Nič od tega ne velja zame'}</button></div>`; break;
+  case 'fields': h=`<div class="ff">${it.f.map(f=>f.pick?`<label>${f.label}</label><div class="chips">${f.pick.map(o=>`<button type="button" class="chip ${S[f.k]===o?'on':''}" data-pick="${f.k}" data-v="${o}" aria-pressed="${S[f.k]===o}">${o}</button>`).join('')}</div>`:`<label for="bf-${f.k}">${f.label}${f.rez?'<span class="rez">iz rezervacije</span>':''}</label><input type="text" class="inp" id="bf-${f.k}" data-k="${f.k}" value="${esc(S[f.k])}" placeholder="${f.ph||''}" autocomplete="off">`).join('')}</div>`+send(!blockOk(it)); break;
+  case 'text': h=`<textarea class="inp ta" data-k="${it.k}" aria-label="${esc(it.label)}">${esc(S[it.k])}</textarea>`+send(!blockOk(it)); break;
+  case 'pick': h=`<div class="qr">${it.opts.map(o=>`<button type="button" class="qb ${S[it.k]===o?'fill':''}" data-b="sel" data-v="${o}">${o}</button>`).join('')}</div>`; break;
+  case 'yn': h=bSub===it.k?`<input type="text" class="inp" data-det="${it.k}" placeholder="${it.ph||'Pojasnilo / podrobnosti'}" aria-label="Pojasnilo" value="${esc(S.det[it.k]||'')}">`+send(false)
+      :`<div class="qr"><button type="button" class="qb ${S.yn[it.k]==='da'?'fill':''}" data-b="yn" data-v="da">Da</button><button type="button" class="qb ${S.yn[it.k]==='ne'?'fill':''}" data-b="yn" data-v="ne">Ne</button></div>`; break;
+  case 'check': h=`<div class="qr"><button type="button" class="qb fill" data-b="check">${it.k==='privPrebrano'?'Prebral/-a sem':'Potrjujem'}</button></div>`; break;
+  case 'rep': h=bSub==='rep'?`<input type="text" class="inp" data-k="zastopnik" placeholder="Ime in priimek, razmerje do pacienta" aria-label="Ime in razmerje" value="${esc(S.zastopnik)}">`+send(false)
+      :`<div class="qr"><button type="button" class="qb fill" data-b="rep0">Izpolnjujem zase</button><button type="button" class="qb" data-b="rep1">V imenu pacienta</button></div>`; break;
   case 'toggle': h=`<div class="qr"><button type="button" class="qb" data-b="tog" data-v="0">Ne dovolim</button><button type="button" class="qb fill" data-b="tog" data-v="1">Dovolim</button></div>`; break;
-  case 'sign': h=sigHTML(it.k)+`<div class="qr"><button type="button" class="qb fill" data-b="next" id="bSignBtn" ${S.sig[it.k]?'':'disabled'}>Podpiši</button></div>`; break;
-  case 'end': h=`<div class="qr"><button type="button" class="qb fill" data-b="submit">Oddaj dokumente</button></div>`; break;
+  case 'sign': h=sigHTML(it.k,it.who,`${KRAJ}, ${fS(TODAY)}`)+`<div class="qr"><button type="button" class="qb fill" data-b="next" id="bSignBtn" ${S.sig[it.k]?'':'disabled'}>Podpiši</button></div>`; break;
+  case 'end': h=`<div class="qr"><button type="button" class="qb fill" data-b="submit" ${allOk()?'':'disabled'}>Oddaj dokumente</button></div>${allOk()?'':'<div style="font-size:13px;color:var(--b-muted);margin-top:6px">Nekaj odgovorov manjka - uporabite "Popravi prejšnji odgovor".</div>'}`; break;
   }
   c.innerHTML=h+undo; initSigs(c);
 }
-function bSync(){ const s=document.getElementById('bSignBtn'); if(s&&CHAT[bI].t==='sign') s.disabled=!S.sig[CHAT[bI].k]; const f=document.getElementById('bFlagBtn'); if(f) f.textContent=S.flags.length?'Pošlji':'Nič od tega ne velja zame'; }
-function bNext(){ bHist.push(bI); bSub=null; let n=bI+1; if(CHAT[bI].t==='sec'){ while(n<CHAT.length && !isStop(CHAT[n])) n++; } else { while(n<CHAT.length && !isStop(CHAT[n])) n++; } bI=Math.min(n,CHAT.length-1); bRender(); }
-document.getElementById('vB').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(onCommon(b)) return;
+function bSync(){ const it=CHAT[bI]; const s=document.getElementById('bSignBtn'); if(s&&it.t==='sign') s.disabled=!S.sig[it.k];
+  const p=document.getElementById('bSend'); if(p&&(it.t==='fields'||it.t==='text')) p.disabled=!blockOk(it); document.getElementById('bPc').textContent=(bDone?100:pct())+' %'; }
+function bNext(){ bHist.push(bI); bSub=null; let n=bI+1; while(n<CHAT.length && !isStop(CHAT[n])) n++; bI=Math.min(n,CHAT.length-1); bRender(); }
+document.getElementById('vB').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.pick){ S[b.dataset.pick]=b.dataset.v; b.parentNode.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b);}); bSync(); return; }
+  if(onCommon(b)) return;
   const a=b.dataset.b, it=CHAT[bI]; if(!a) return;
-  if(a==='next'){ if(it.t==='sign'&&!S.sig[it.k]) return; bNext(); }
+  if(a==='next'){ if(b.disabled) return; bNext(); }
   if(a==='sel'){ S[it.k]=b.dataset.v; bNext(); }
-  if(a==='yn'){ S.yn[it.k]=b.dataset.v; if(b.dataset.v==='da'){ bSub=it.k; bComp(); } else bNext(); }
+  if(a==='yn'){ S.yn[it.k]=b.dataset.v; if(hit(it)){ bSub=it.k; bComp(); } else bNext(); }
   if(a==='check'){ S[it.k]=true; bNext(); }
+  if(a==='rep0'){ S.vImenu=false; bNext(); }
+  if(a==='rep1'){ S.vImenu=true; bSub='rep'; bComp(); }
   if(a==='tog'){ S.c[it.k]=b.dataset.v==='1'; bNext(); }
   if(a==='undo'){ bI=bHist.pop(); bSub=null; bRender(); }
-  if(a==='submit'){ if(!allOk()){ return; } submitted=true; bDone=true; bRender(); }
+  if(a==='submit'){ if(!allOk()) return; submitted=true; bDone=true; bRender(); }
   if(a==='restart'){ bI=0; bDone=false; bHist.length=0; bRender(); }
   if(a==='crm'){ location.hash='crm'; }
 });
 
 /* ===================== C - DOKUMENT ===================== */
+function cYn(list){ return `<table class="qt"><thead><tr><th>Vprašanje</th><th class="c">DA</th><th class="c">NE</th><th>Pojasnilo / podrobnosti</th></tr></thead><tbody>${list.map(b=>{ const v=S.yn[b.k], need=hit(b)&&!filled(S.det[b.k]);
+  return `<tr class="${v?'':'open'}"><td class="q">${b.q}${b.h?`<div class="hint">${b.h}</div>`:''}</td>${['da','ne'].map(x=>`<td class="c" data-l="${x.toUpperCase()}"><button type="button" class="yb ${v===x?'on':''}" data-yn="${b.k}" data-v="${x}" aria-pressed="${v===x}" aria-label="${x.toUpperCase()}"><span class="bx">${CHK}</span></button></td>`).join('')}<td class="p"><input type="text" class="${need?'need':''}" data-det="${b.k}" value="${esc(S.det[b.k]||'')}" placeholder="${hit(b)?(b.ph||'Prosimo, pojasnite'):''}" aria-label="Pojasnilo"></td></tr>`; }).join('')}</tbody></table>`; }
+function cBox(k,o){ return `<button type="button" class="ob ${S[k]===o?'on':''}" data-pick="${k}" data-v="${o}" aria-pressed="${S[k]===o}"><span class="bx">${CHK}</span>${o}</button>`; }
+function cBlocks(blocks){ let h='', run=[];
+  const flush=()=>{ if(run.length){ h+=cYn(run); run=[]; } };
+  blocks.forEach(b=>{ if(!vis(b)) return; if(b.t==='yn'){ run.push(b); return; } flush();
+    if(b.t==='fields') h+=`<table class="kvt">${b.f.map(f=>`<tr><th>${f.label}:${f.rez?'<span class="rez">iz rezervacije</span>':''}</th><td>${f.pick?`<div class="opts">${f.pick.map(o=>cBox(f.k,o)).join('')}</div>`:`<input type="text" data-k="${f.k}" value="${esc(S[f.k])}" aria-label="${f.label}" placeholder="${f.ph||''}" autocomplete="off">`}</td></tr>`).join('')}</table>`;
+    else if(b.t==='pick') h+=`<div class="b-field"><span class="b-lbl">${b.label}</span><div class="opts">${b.opts.map(o=>cBox(b.k,o)).join('')}</div></div>`;
+    else if(b.t==='h') h+=`<h3>${b.text}</h3>`;
+    else if(b.t==='why') h+=`<p class="lead">${b.text}</p>`;
+    else if(b.t==='pdata') h+=`<h3>Podatki o pacientu in obravnavi</h3><table class="kvt"><tr><th>Ime in priimek pacienta:</th><td><div class="ro">${esc(S.name)}</div></td></tr><tr><th>Datum rojstva:</th><td><div class="ro">${esc(S.born)}</div></td></tr><tr><th>Razlog oziroma področje obravnave:</th><td><div class="ro"><i>dopolni fizioterapevt na terminu</i></div></td></tr></table>`;
+    else if(b.t==='later') h+=`<table class="kvt" style="margin-top:14px"><tr><th>Kraj in datum:</th><td><div class="ro">${KRAJ}, ${fS(APPT)} (na terminu)</div></td></tr><tr><th>Podpis pacienta:</th><td><div class="ro">na tablici v ordinaciji</div></td></tr><tr><th>Ime in priimek, razmerje do pacienta in podpis upravičene osebe (po potrebi):</th><td><div class="ro">-</div></td></tr><tr><th>Podpis izvajalca:</th><td><div class="ro">Matej Ipavec</div></td></tr></table>`;
+    else if(b.t==='sign'&&b.k==='d1') h+=`<table class="kvt"><tr><th>Kraj in datum:</th><td><div class="ro">${KRAJ}, ${fS(TODAY)}</div></td></tr><tr><th>Ime in priimek pacienta:</th><td><div class="ro">${esc(S.name)}</div></td></tr></table>`+bHTML(b);
+    else h+=bHTML(b); });
+  flush(); return h; }
+let cDone=false;
 function cRender(keep){
   const sc=document.getElementById('cScroll'), st=sc.scrollTop; let h='';
-  if(submitted && cDone){ h=`<article class="sheet"><div class="lh"><span>Fizioterapija Ipavec</span><span>${TODAY.toLocaleDateString('sl-SI')}</span></div><h2>Hvala, Ana</h2><p>${doneText()}</p><p><b>Termin:</b> ${fD(APPT)} ob 17:00, Neubergerjeva 3.</p><button type="button" class="btnC" data-c="restart">Znova (demo)</button> <button type="button" class="btnC" data-c="crm" style="background:#334155">Poglej Matejev CRM</button></article>`; }
+  if(submitted && cDone){ h=`<article class="sheet"><div class="lh"><b>FIZIOTERAPIJA IPAVEC</b>, Fizioterapija in rehabilitacija</div><h2>Hvala, Ana</h2><p>${doneText()}</p><p><b>Termin:</b> ${fD(APPT)} ob 17:00, Neubergerjeva ulica 3.</p><button type="button" class="btnC" data-c="restart">Znova (demo)</button> <button type="button" class="btnC" data-c="crm" style="background:#334155">Poglej Matejev CRM</button></article>`; }
   else {
     [0,1,2,3].forEach(d=>{
       const secs=FLOW.filter(s=>s.doc===d);
-      h+=`<article class="sheet" id="c-doc-${d}"><div class="lh"><span>Fizioterapija Ipavec - Neubergerjeva 3, Ljubljana</span><span>${d?'Dokument '+d+' od 3':'Uvod'}</span></div>`;
-      h+= d?`<div class="docno">Pacientka: ${esc(S.name)}</div><h2>${DOCS[d]}</h2>`:`<h2>Pred tvojim prvim obiskom</h2>`;
-      secs.forEach((s,i)=>{ h+=`<section id="c-sec-${s.id}">${(i>0||!d)&&s.title?`<h3>${s.title}</h3>`:''}${s.blocks.map(bHTML).join('')}</section>`; });
-      h+=`</article>`;
+      h+=`<article class="sheet" id="c-doc-${d}"><div class="lh"><b>FIZIOTERAPIJA IPAVEC</b>, Fizioterapija in rehabilitacija${d?'   |   '+DOCNO[d]:''}</div>`;
+      h+= d===0?`<h2>Pred vašim prvim obiskom</h2>`:d===2?`<h2>Privolitev v fizioterapevtsko obravnavo</h2>`:d===3?`<h2>Zasebnost in fotografije</h2>`:`<h2>Sprejemni vprašalnik</h2>`;
+      secs.forEach(s=>{ h+=`<section id="c-sec-${s.id}">${d===0&&s.id!=='w'?`<h3>${s.title}</h3>`:s.ct?`<h3>${s.ct}</h3>`:''}${d===0?s.blocks.map(bHTML).join(''):cBlocks(s.blocks)}</section>`; });
+      h+=`<div class="ft">${ADDR.replace(/   /g,' ')}</div></article>`;
     });
     const miss=FLOW.filter(s=>!secOk(s));
-    h+=`<div class="submit"><h3 style="font:600 20px Newsreader,Georgia,serif;margin:0 0 6px">Oddaja dokumentov</h3>
-      ${miss.length?`<p style="margin:0 0 8px">Še manjka:</p><div class="miss">${miss.map(s=>`<div><button type="button" data-goto="${s.id}">${s.doc?DOCS[s.doc]+' - ':''}${s.nav}</button></div>`).join('')}</div>`:`<p>Vse je izpolnjeno in podpisano. Po oddaji dobiš na <b>${esc(S.email)}</b> varno povezavo do kopij.</p>`}
-      <div style="margin-top:12px"><button type="button" class="btnC" data-c="submit" ${miss.length?'disabled':''}>Oddaj vse dokumente</button></div></div>`;
+    h+=`<div class="submit"><h3 style="font:700 18px Arimo,sans-serif;color:var(--c-teal);margin:0 0 6px">Oddaja dokumentov</h3>
+      ${miss.length?`<p style="margin:0 0 8px">Še manjka:</p><div class="miss">${miss.map(s=>`<div><button type="button" data-goto="${s.id}">${DOCS[s.doc]} - ${s.nav}</button></div>`).join('')}</div>`:`<p>Vse je izpolnjeno. Po oddaji dobite na <b>${esc(S.email)}</b> varno povezavo do kopij. Privolitev podpiševa na terminu.</p>`}
+      <div style="margin-top:12px"><button type="button" class="btnC" data-c="submit" ${miss.length?'disabled':''}>Oddaj dokumente</button></div></div>`;
   }
   sc.innerHTML=h; initSigs(sc); sc.scrollTop=keep?st:0; cToc();
 }
-let cDone=false;
 function cToc(){
   const p=pct();
-  let h=`<div class="who">Fizioterapija Ipavec</div><div class="sub">Termin ${APPT.toLocaleDateString('sl-SI')} ob 17:00</div><div style="font-size:13px;font-weight:600">Izpolnjeno ${p} %</div><div class="bar"><i style="width:${p}%"></i></div><ol>`;
-  [0,1,2,3].forEach(d=>{ h+=`<li class="grp">${d?'Dokument '+d:'Uvod'}</li>`; FLOW.filter(s=>s.doc===d).forEach(s=>{ const ok=secOk(s), nd=needs(s); h+=`<li><button type="button" data-goto="${s.id}"><span class="st ${ok&&nd?'ok':nd?'need':''}"></span><span>${s.nav}</span></button></li>`; }); });
+  let h=`<div class="wm"><b>FIZIOTERAPIJA IPAVEC</b><span>Fizioterapija in rehabilitacija</span></div><div class="sub">Termin ${fS(APPT)} ob 17:00</div><div style="font-size:13px;font-weight:600">Izpolnjeno ${p} %</div><div class="bar"><i style="width:${p}%"></i></div><ol>`;
+  [0,1,2,3].forEach(d=>{ h+=`<li class="grp">${d?DOCNO[d]:'Uvod'}</li>`; FLOW.filter(s=>s.doc===d).forEach(s=>{ const ok=secOk(s), nd=needs(s); h+=`<li><button type="button" data-goto="${s.id}"><span class="st ${ok&&nd?'ok':nd?'need':''}"></span><span>${s.nav}</span></button></li>`; }); });
   document.getElementById('cToc').innerHTML=h+'</ol>';
-  const sb=document.querySelector('#cScroll .submit'); if(sb && !cDone){ /* osveži oddajni del */ const miss=FLOW.filter(s=>!secOk(s)); const btn=sb.querySelector('[data-c=submit]'); if(btn) btn.disabled=!!miss.length; const m=sb.querySelector('.miss'); if(m) m.innerHTML=miss.map(s=>`<div><button type="button" data-goto="${s.id}">${s.doc?DOCS[s.doc]+' - ':''}${s.nav}</button></div>`).join(''); }
+  const sb=document.querySelector('#cScroll .submit'); if(sb && !cDone){ const miss=FLOW.filter(s=>!secOk(s)); const btn=sb.querySelector('[data-c=submit]'); if(btn) btn.disabled=!!miss.length; const m=sb.querySelector('.miss'); if(m) m.innerHTML=miss.map(s=>`<div><button type="button" data-goto="${s.id}">${DOCS[s.doc]} - ${s.nav}</button></div>`).join(''); }
 }
 document.getElementById('vC').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(onCommon(b)) return;
   if(b.dataset.goto){ const el=document.getElementById('c-sec-'+b.dataset.goto); if(el){ const sc=document.getElementById('cScroll'); sc.scrollTo({top:el.offsetTop-20,behavior:'smooth'}); } }
@@ -671,79 +818,123 @@ document.getElementById('vC').addEventListener('click',e=>{ const b=e.target.clo
   if(b.dataset.c==='crm'){ location.hash='crm'; }
 });
 
-/* variant picker */
+/* ===================== IZBIRA OBLIKE ===================== */
 const NOTES={
- A:`<span class="tag">Oblika A</span><h3>Mirna ordinacija</h3><ul><li>Ena stvar na zaslon, velik gumb spodaj - najlažje za starejše.</li><li>Večja pisava (17 px) in tipke 54 px.</li><li>Gumb "Naprej" se odklene šele, ko je korak izpolnjen.</li></ul><span class="tag">Najbolj primerno</span><p style="margin:4px 0 0">Ko večina pacientov izpolnjuje na telefonu doma.</p>`,
- B:`<span class="tag">Oblika B</span><h3>Pogovor z Matejem</h3><ul><li>Pacient ima občutek, da se pogovarja s tabo, ne izpolnjuje obrazca.</li><li>Večina odgovorov je en klik (Da / Ne, izbira).</li><li>"Popravi prejšnji odgovor" kadar koli.</li></ul><span class="tag">Najbolj primerno</span><p style="margin:4px 0 0">Ko je osebni odnos del tvoje znamke. Isto vsebino in podpise ohrani, le predstavi drugače.</p>`,
- C:`<span class="tag">Oblika C</span><h3>Digitalni dokument</h3><ul><li>Izgleda kot pravi dokument - pomirja tiste, ki so vajeni papirja.</li><li>Kazalo levo pokaže, kaj je še odprto; rumene oznake vodijo do podpisov.</li><li>Najboljše na tablici v ordinaciji ali računalniku.</li></ul><span class="tag">Najbolj primerno</span><p style="margin:4px 0 0">Za iPad v čakalnici in za paciente, ki želijo videti celoten dokument naenkrat.</p>`};
+ A:`<span class="tag">Oblika A</span><h3>Mirna ordinacija</h3><ul><li>Vsako vprašanje na svoji kartici z velikima gumboma Da / Ne - najlažje za starejše.</li><li>Tvoj vprašalnik je razdeljen na 7 kratkih korakov; pacient vedno vidi, kje je.</li><li>Gumb "Naprej" se odklene šele, ko je korak izpolnjen.</li></ul><span class="tag">Najbolj primerno</span><p style="margin:4px 0 0">Ko večina pacientov izpolnjuje na telefonu doma.</p>`,
+ B:`<span class="tag">Oblika B</span><h3>Pogovor z Matejem</h3><ul><li>Pacient ima občutek, da se pogovarja s tabo, ne izpolnjuje obrazca.</li><li>Osnovni podatki so en obrazec, nato eno vprašanje naenkrat, večina z enim klikom.</li><li>Pojasnilo se odpre samo, kadar je potrebno. "Popravi prejšnji odgovor" kadar koli.</li></ul><span class="tag">Najbolj primerno</span><p style="margin:4px 0 0">Ko je osebni odnos del tvoje znamke.</p>`,
+ C:`<span class="tag">Oblika C</span><h3>Digitalni dokument</h3><ul><li>Izgleda kot tvoj Word: ista glava, številčenje, tabela DA / NE / Pojasnilo in noga z naslovom.</li><li>Kazalo levo pokaže, kaj je še odprto; rumene oznake vodijo do podpisa.</li><li>Najboljše na tablici v čakalnici ali na računalniku.</li></ul><span class="tag">Najbolj primerno</span><p style="margin:4px 0 0">Za paciente, ki so vajeni papirja, in za tablico v ordinaciji.</p>`};
 function setVar(v){ VAR=v;
   document.querySelectorAll('.pick').forEach(p=>p.classList.toggle('on',p.dataset.var===v));
   ['A','B','C'].forEach(x=>document.getElementById('dev'+x).hidden=(x!==v));
-  document.getElementById('notes').innerHTML=NOTES[v]+`<p style="margin:14px 0 0;font-size:13px;color:var(--hub-muted)">Vse tri oblike uporabljajo iste dokumente in isti podpis. Odgovori se prenašajo med oblikami in v Matejev CRM.</p>`;
+  document.getElementById('notes').innerHTML=NOTES[v]+`<div class="src"><b style="color:var(--hub-ink)">Vsebina:</b> vprašanja in izjave so dobesedno iz tvojih dokumentov 01 in 02 (${VER}). Razlage pod vprašanji so naš dodatek. Odgovori se prenašajo med oblikami in v CRM.<button type="button" class="btnDemo" id="demoFill">Izpolni demo odgovore (podpis naredi sam)</button></div>`;
   if(v==='A') aRender(); if(v==='B') bRender(); if(v==='C') cRender(); }
 document.getElementById('picker').addEventListener('click',e=>{ const p=e.target.closest('.pick'); if(p) location.hash='oblika-'+p.dataset.var.toLowerCase(); });
+document.getElementById('notes').addEventListener('click',e=>{ if(e.target.id!=='demoFill') return;
+  YN.forEach(b=>S.yn[b.k]=b.k==='zdrav'?'da':'ne'); S.spol='ženski'; S.zacetek='postopno';
+  Object.assign(S.yn,{slik:'da',zdr:'da',alerg:'da',oper:'da'});
+  Object.assign(S.det,{slik:'RTG ledvene hrbtenice, oktober 2026 - brez posebnosti',zdr:'Ibuprofen 400 mg po potrebi, magnezij',alerg:'Penicilin; obliž mi razdraži kožo',oper:'Odstranitev slepiča, 2015'});
+  S.potrdi=true; S.privPrebrano=true;
+  if(VAR==='B'){ bHist.length=0; bI=CHAT.findIndex(x=>x.t==='sign'&&x.k==='d1'); bRender(); } else after(true);
+  e.target.textContent='Izpolnjeno - manjkata samo podpisa'; });
 
 /* ===================== CRM ===================== */
 const OTHERS=[
- {id:'mk',name:'Marko Kovač',email:'marko.k@primer.si',phone:'031 222 333',born:'1979-09-02',appt:new Date(2026,11,4,9,0),status:'pending',note:'Povezavo je odprl, ustavil se je pri zdravstvenem vprašalniku. Poslana 2 opomnika.',docs:[],visits:[]},
- {id:'lh',name:'Luka Horvat',email:'luka.h@primer.si',phone:'040 444 555',born:'2001-01-20',appt:new Date(2026,11,3,16,0),status:'missing',note:'',docs:[],visits:[]},
- {id:'pz',name:'Petra Zupan',email:'petra.z@primer.si',phone:'051 666 777',born:'1965-06-30',appt:new Date(2026,11,11,8,0),status:'ok',note:'',
-  docs:[{t:'Privolitev v obravnavo',v:'v1.0',at:new Date(2025,10,14,18,22)},{t:'Zdravstveni vprašalnik',v:'v1.0',at:new Date(2025,10,14,18,26)},{t:'Zasebnost in fotografije',v:'v1.0',at:new Date(2025,10,14,18,27),extra:'kartoteka'},{t:'Ugotovitve pregleda',v:'Matej',at:new Date(2025,10,18,9,10),find:true}],
+ {id:'mk',name:'Marko Kovač',email:'marko.k@primer.si',phone:'031 222 333',born:'2. 9. 1979',appt:new Date(2026,11,5,9,0),status:'pending',note:'Povezavo je odprl, ustavil se je pri 4. delu vprašalnika (Splošno zdravje). Poslana 2 opomnika.',docs:[],visits:[]},
+ {id:'lh',name:'Luka Horvat',email:'luka.h@primer.si',phone:'040 444 555',born:'20. 1. 2001',appt:new Date(2026,11,4,16,0),status:'missing',note:'',docs:[],visits:[]},
+ {id:'pz',name:'Petra Zupan',email:'petra.z@primer.si',phone:'051 666 777',born:'30. 6. 1965',appt:new Date(2026,11,11,8,0),status:'ok',note:'',
+  docs:[{t:'Sprejemni vprašalnik 01',v:VER,at:new Date(2025,10,14,18,22)},{t:'Privolitev v obravnavo 02',v:VER,at:new Date(2025,10,18,9,4),both:1},{t:'Zasebnost in soglasja 03',v:'primer',at:new Date(2025,10,14,18,27),extra:'kartoteka'},{t:'Ugotovitve pregleda',v:'Matej',at:new Date(2025,10,18,9,40),find:true}],
   visits:[{d:new Date(2025,10,18),t:'Prvi pregled - desna rama, utesnitev',tx:['Manualna terapija','Terapevtske vaje']},{d:new Date(2025,10,25),t:'Kontrola - gibljivost boljša, bolečina 6 na 3',tx:['Terapevtske vaje','Tejping']},{d:new Date(2026,0,8),t:'Zaključek - brez bolečin, domači program',tx:['Domači program']}]}];
 const TX=['Manualna terapija','Terapevtske vaje','Tejping','Elektroterapija','Suho igljanje','Udarni valovi','Domači program'];
 const findings=[]; let sel='an', filt='vsi';
-function anaRec(){ const docs=[]; if(submitted){ docs.push({t:'Privolitev v obravnavo',v:'v1.0',at:S.sigAt.d1||TODAY,k:'d1'},{t:'Zdravstveni vprašalnik',v:'v1.0',at:S.sigAt.d2||TODAY,k:'d2'},{t:'Zasebnost in fotografije',v:'v1.0',at:S.sigAt.d3||TODAY,k:'d3',extra:consentSummary()}); }
+function anaRec(){ const docs=[];
+  if(submitted){ docs.push({t:'Sprejemni vprašalnik 01',v:VER,at:S.sigAt.d1||TODAY,k:'d1'});
+    docs.push(S.sig.p2&&S.sig.p2m?{t:'Privolitev v obravnavo 02',v:VER,at:S.sigAt.p2||new Date(),k:'p2',both:1}:{t:'Privolitev v obravnavo 02',k:'p2',pend:1});
+    docs.push({t:'Zasebnost in soglasja 03',v:'primer',at:S.sigAt.d3||TODAY,k:'d3',extra:consentSummary()}); }
   findings.forEach((f,i)=>docs.push({t:'Ugotovitve pregleda',v:'Matej',at:f.at,find:true,fi:i}));
   return {id:'an',live:1,name:S.name,email:S.email,phone:S.phone,born:S.born,appt:APPT,status:submitted?'ok':'pending',note:submitted?'':'Demo: v zavihku 1 izpolni in oddaj dokumente v kateri koli obliki.',docs,visits:findings.map(f=>({d:f.at,t:f.title,tx:f.tx}))}; }
 const ALL=()=>[anaRec(),...OTHERS];
-const ST={ok:['ok','Dokumenti oddani'],pending:['warn','Čaka na pacienta'],missing:['bad','Manjka - termin danes']};
+const ST={ok:['ok','Vprašalnik oddan'],pending:['warn','Čaka na pacienta'],missing:['bad','Manjka - termin danes']};
 function crmRender(){
   const q=document.getElementById('q').value.trim().toLowerCase();
   document.getElementById('filters').innerHTML=[['vsi','Vsi'],['kmalu','Termin v 48 h'],['manjka','Manjkajo dokumenti']].map(f=>`<button type="button" class="fchip ${filt===f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('');
   const list=ALL().filter(p=>!q||(p.name+' '+p.email+' '+p.phone).toLowerCase().includes(q)).filter(p=>filt==='vsi'||(filt==='kmalu'&&(p.appt-TODAY)<2.2*864e5)||(filt==='manjka'&&p.status!=='ok'));
-  document.getElementById('plist').innerHTML=list.map(p=>`<button type="button" class="${p.id===sel?'on':''}" data-p="${p.id}"><b>${esc(p.name)}</b><div class="s"><span>${p.appt.toLocaleDateString('sl-SI',{day:'numeric',month:'numeric'})} ob ${p.appt.toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'})}</span><span class="pill ${ST[p.status][0]}">${ST[p.status][1]}</span></div></button>`).join('')||'<div style="padding:16px;color:var(--hub-muted)">Ni zadetkov.</div>';
+  document.getElementById('plist').innerHTML=list.map(p=>`<button type="button" class="${p.id===sel?'on':''}" data-p="${p.id}"><b>${esc(p.name)}</b><div class="s"><span>${p.appt.getDate()}. ${p.appt.getMonth()+1}. ob ${p.appt.toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'})}</span><span class="pill ${ST[p.status][0]}">${ST[p.status][1]}</span></div></button>`).join('')||'<div style="padding:16px;color:var(--hub-muted)">Ni zadetkov.</div>';
   const p=ALL().find(x=>x.id===sel)||ALL()[0];
   document.getElementById('rec').innerHTML=recHTML(p);
 }
 function recHTML(p){
-  const age=Math.floor((TODAY-new Date(p.born))/3.156e10); let al='';
-  if(p.live&&submitted){ if(S.flags.length) al+=`<div class="alert bad"><b>Rdeče zastavice:</b> ${S.flags.map(i=>FLAGS[i]).join('; ')}. Preveri pred terminom, po potrebi pokliči.</div>`;
-    const yes=[...GENERAL,...SPECIAL].filter(g=>S.yn[g.k]==='da'); if(yes.length) al+=`<div class="alert warn"><b>Pozor pri izbiri tehnik:</b> ${yes.map(g=>g.q+(S.ynDet[g.k]?' ('+esc(S.ynDet[g.k])+')':'')).join('; ')}</div>`;
-    if(!S.flags.length&&!yes.length) al+=`<div class="alert ok">Brez rdečih zastavic in kontraindikacij.</div>`; }
-  if(p.status==='missing') al+=`<div class="alert bad">Termin je danes, dokumenti niso oddani, povezave ni odprl. Ob prihodu mu daj tablico (QR koda v čakalnici).</div>`;
+  const bd=parseSl(p.born), age=bd?Math.floor((TODAY-bd)/3.156e10):'-'; let al='';
+  if(p.live&&submitted){
+    const red=YN.filter(b=>vis(b)&&b.red&&hit(b)), warn=YN.filter(b=>vis(b)&&!b.red&&hit(b));
+    if(red.length) al+=`<div class="alert bad"><b>Preveri pred terminom:</b><ul>${red.map(b=>`<li>${b.q}${S.det[b.k]?' - <b>'+esc(S.det[b.k])+'</b>':''}</li>`).join('')}</ul></div>`;
+    if(warn.length) al+=`<div class="alert warn"><b>Odgovori, ki vplivajo na izbiro tehnik (${warn.length}):</b><ul>${warn.map(b=>`<li>${b.q.replace(/\s*\(.*?\)\s*$/,'')} - <b>${S.yn[b.k].toUpperCase()}</b>${S.det[b.k]?': '+esc(S.det[b.k]):''}</li>`).join('')}</ul></div>`;
+    if(!red.length&&!warn.length) al+=`<div class="alert ok">Vsi odgovori NE - brez posebnosti za izbiro tehnik.</div>`;
+    if(!(S.sig.p2&&S.sig.p2m)) al+=`<div class="alert info" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span><b>Privolitev 02</b> še ni podpisana - podpišeta jo na terminu po pregledu.</span><button type="button" class="btnH teal" data-sign2="1">Podpiši privolitev na tablici</button></div>`;
+  }
+  if(p.status==='missing') al+=`<div class="alert bad">Termin je danes, vprašalnik ni oddan, povezave ni odprl. Ob prihodu mu daj tablico (QR koda v čakalnici).</div>`;
   if(p.status==='pending') al+=`<div class="alert warn">${esc(p.note)}</div>`;
-  const sum=p.live&&submitted?`<div class="kv"><div><small>Predel</small><b>${esc(S.region.join(', '))}</b></div><div><small>Bolečina</small><b>${S.nprs}/10 - ${esc(S.onset)}</b></div><div><small>Alergije</small><b>${esc(S.allergy||'-')}</b></div><div><small>Zdravila</small><b>${esc(S.meds||'-')}</b></div></div><div class="alert" style="background:#f6f7f9;color:var(--hub-ink)"><b>Cilj:</b> ${esc(S.goal)}</div>`:'';
-  const docs=p.docs.length?`<div class="tblw"><table><thead><tr><th>Dokument</th><th>Podpisano</th><th>Različica</th><th></th></tr></thead><tbody>${p.docs.map((d,i)=>`<tr><td><b>${d.t}</b>${d.extra?`<div style="font-size:12px;color:var(--hub-muted)">Soglasja: ${esc(d.extra)}</div>`:''}</td><td>${fDT(d.at)}</td><td>${d.v}</td><td><button type="button" class="btnH" data-pdf="${p.id}|${i}">Odpri PDF</button></td></tr>`).join('')}</tbody></table></div>`:`<p style="color:var(--hub-muted)">Še ni podpisanih dokumentov.</p>`;
-  const vis=p.visits.length?`<div class="tl">${p.visits.map(v=>`<div class="it"><span class="d"></span><div><b>${v.d.toLocaleDateString('sl-SI')}</b> - ${esc(v.t)}<div style="font-size:12.5px;color:var(--hub-muted)">${v.tx.join(', ')}</div></div></div>`).join('')}</div>`:`<p style="color:var(--hub-muted)">Še ni obiskov.</p>`;
+  const sum=p.live&&submitted?`<div class="kv"><div><small>Trajanje</small><b>${esc(S.trajanje)}</b></div><div><small>Začetek</small><b>${esc(S.zacetek||'-')}</b></div><div><small>Poklic</small><b>${esc(S.poklic||'-')}</b></div><div><small>Šport</small><b>${esc(S.sport||'-')}</b></div></div><div class="alert" style="background:#f6f7f9;color:var(--hub-ink)"><b>Razlog za obisk:</b> ${esc(S.tezava)}</div>`:'';
+  const docs=p.docs.length?`<div class="tblw"><table><thead><tr><th>Dokument</th><th>Podpisano</th><th>Različica</th><th></th></tr></thead><tbody>${p.docs.map((d,i)=>d.pend?`<tr><td><b>${d.t}</b><div style="font-size:12px;color:var(--hub-muted)">Prebrano, podpis na terminu</div></td><td>-</td><td>${VER}</td><td><button type="button" class="btnH teal" data-sign2="1">Podpiši na tablici</button></td></tr>`:`<tr><td><b>${d.t}</b>${d.extra?`<div style="font-size:12px;color:var(--hub-muted)">Soglasja: ${esc(d.extra)}</div>`:''}${d.both?`<div style="font-size:12px;color:var(--hub-muted)">Podpisala pacient in izvajalec</div>`:''}</td><td>${fDT(d.at)}</td><td>${d.v}</td><td><button type="button" class="btnH" data-pdf="${p.id}|${i}">Odpri PDF</button></td></tr>`).join('')}</tbody></table></div>`:`<p style="color:var(--hub-muted)">Še ni podpisanih dokumentov.</p>`;
+  const vis2=p.visits.length?`<div class="tl">${p.visits.map(v=>`<div class="it"><span class="d"></span><div><b>${fS(v.d)}</b> - ${esc(v.t)}<div style="font-size:12.5px;color:var(--hub-muted)">${v.tx.join(', ')}</div></div></div>`).join('')}</div>`:`<p style="color:var(--hub-muted)">Še ni obiskov.</p>`;
   const form=p.live?`<div class="find"><div class="g2"><div><label for="fTitle">Kratek povzetek</label><input type="text" id="fTitle" placeholder="npr. Prvi pregled - LS hrbtenica"></div><div><label for="fUpl">Ali naloži svoj dokument</label><input type="file" id="fUpl" accept=".pdf,.doc,.docx,.jpg,.png"></div></div>
     <label>Kaj sem delal</label><div class="chips" id="fTx">${TX.map(t=>`<button type="button" class="fchip" data-tx="${t}">${t}</button>`).join('')}</div>
     <label for="fNote">Ugotovitve in načrt</label><textarea id="fNote" placeholder="Ocena, testi, delovna diagnoza, načrt, domače vaje ..."></textarea>
-    <label style="display:flex;gap:8px;font-weight:500"><input type="checkbox" checked> Ustno pojasnilo o obravnavi in tveganjih opravljeno</label>
     <div style="margin-top:10px"><button type="button" class="btnH dark" id="fSave">Shrani v karton</button></div></div>`:`<p style="color:var(--hub-muted)">V demu je obrazec aktiven pri pacientki Ana Novak.</p>`;
   return `<div class="recHead"><div><h2>${esc(p.name)}</h2><div style="color:var(--hub-muted)">${age} let - ${esc(p.email)} - ${esc(p.phone)}</div></div><div style="text-align:right"><span class="pill ${ST[p.status][0]}">${ST[p.status][1]}</span><div style="font-size:13px;color:var(--hub-muted);margin-top:4px">Termin: ${fDT(p.appt)}</div></div></div>
-   ${al}${sum}<h3 class="secH">Dokumenti</h3>${docs}<h3 class="secH">Zgodovina obravnav</h3>${vis}<h3 class="secH">Ugotovitve pregleda (4. dokument)</h3>${form}
+   ${al}${sum}<h3 class="secH">Dokumenti</h3>${docs}<h3 class="secH">Zgodovina obravnav</h3>${vis2}<h3 class="secH">Ugotovitve pregleda (4. dokument)</h3>${form}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btnH" data-act="resend">Ponovno pošlji povezavo</button><button type="button" class="btnH" data-act="tablet">Odpri na tablici</button><button type="button" class="btnH" data-act="handover">Predaj sodelavcu</button><span id="actMsg" style="font-size:13px;color:var(--hub-muted);align-self:center"></span></div>`;
 }
 document.getElementById('v-crm').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.f){ filt=b.dataset.f; crmRender(); }
   if(b.dataset.p){ sel=b.dataset.p; crmRender(); }
   if(b.dataset.tx){ b.classList.toggle('on'); }
+  if(b.dataset.sign2){ openSign(); }
   if(b.id==='fSave'){ const up=document.getElementById('fUpl').files[0]; findings.push({at:new Date(),title:document.getElementById('fTitle').value.trim()||'Pregled',tx:[...document.querySelectorAll('#fTx .on')].map(x=>x.dataset.tx),note:document.getElementById('fNote').value.trim(),file:up?up.name:null}); crmRender(); }
   if(b.dataset.pdf){ const [pid,i]=b.dataset.pdf.split('|'); openPdf(ALL().find(x=>x.id===pid),+i); }
   if(b.dataset.act){ document.getElementById('actMsg').textContent={resend:'Demo: povezava bi bila ponovno poslana.',tablet:'Demo: na tablici se odpre isti obrazec.',handover:'Demo: sodelavec dobi dostop samo za branje, vpisan v dnevnik.'}[b.dataset.act]; }
 });
 document.getElementById('q').addEventListener('input',crmRender);
+
+/* podpis privolitve na terminu (pacient + izvajalec) */
+const PH=(no)=>`<div class="hdr"><b>FIZIOTERAPIJA IPAVEC</b>, Fizioterapija in rehabilitacija   |   ${no}</div>`;
+const PF=`<div class="ftr">${ADDR}</div>`;
+function openSign(){
+  if(!S.podrocje) S.podrocje=S.tezava.split('.')[0];
+  document.getElementById('modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="paper"><button type="button" class="btnH" id="mClose" style="float:right">Zapri</button>${PH('Privolitev v obravnavo 02')}<h2>Privolitev v fizioterapevtsko obravnavo</h2>
+    <h4>Podatki o pacientu in obravnavi</h4><div class="ans"><div>Ime in priimek pacienta</div><div>${esc(S.name)}</div><div>Datum rojstva</div><div>${esc(S.born)}</div></div>
+    <label style="display:block;color:#666;margin:6px 0 4px" for="pPodr">Razlog oziroma področje obravnave (izpolni fizioterapevt)</label><input type="text" id="pPodr" value="${esc(S.podrocje)}">
+    <h4>Izjava pacienta</h4>${stmtHTML(false).replace('class="stmts"','class="stmts" style="font-size:13px"')}
+    <p style="background:#FFF8E8;color:#5c3d00;padding:8px 10px;border-radius:4px;font-size:12.5px"><b>Zastopanje:</b> Kadar pacient v skladu z veljavnimi predpisi ni sposoben samostojno privoliti, privolitev poda oseba, ki je po zakonu upravičena odločati v njegovem imenu.</p>
+    <div style="color:#666">Kraj in datum: ${KRAJ}, ${fS(TODAY)}</div>
+    ${sigHTML('p2','Podpis pacienta',esc(S.name))}${sigHTML('p2m','Podpis izvajalca','Matej Ipavec')}
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btnH teal" id="pSave">Shrani v karton</button><span id="pMsg" style="font-size:13px;color:#a8322a"></span></div>${PF}</div></div>`;
+  initSigs(document.getElementById('modalRoot'));
+  document.getElementById('mClose').onclick=closeM; document.getElementById('mdl').onclick=e=>{ if(e.target.id==='mdl') closeM(); };
+}
+function onSignClick(e){ const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.clear){ const k=b.dataset.clear; S.sig[k]=null; const w=b.closest('.sig'); const pad=w.querySelector('.sigPad'); const cv=pad.querySelector('canvas'); cv.getContext('2d').clearRect(0,0,cv.width,cv.height); pad.querySelector('.ph').hidden=false; }
+  if(b.id==='pSave'){ if(!(S.sig.p2&&S.sig.p2m)){ document.getElementById('pMsg').textContent='Potrebna sta oba podpisa.'; return; } S.podrocje=document.getElementById('pPodr').value; S.sigAt.p2=new Date(); closeM(); crmRender(); } }
+
+document.getElementById('modalRoot').addEventListener('click',onSignClick);
 async function sha(t){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){ let h=0; for(const c of t) h=(h*31+c.charCodeAt(0))|0; return 'demo-'+(h>>>0).toString(16); } }
-async function openPdf(p,i){ const d=p.docs[i]; let body='',sig=null;
-  if(p.live&&d.k==='d1'){ body=`<p>Pacientka je prebrala pojasnilo o vsebini obravnave, koristih, možnih neželenih učinkih in pravicah ter privolila v obravnavo.</p>`; sig=S.sig.d1; }
-  else if(p.live&&d.k==='d2'){ body=`<div class="ans"><div>Težava</div><div>${esc(S.complaint)}</div><div>Predel</div><div>${esc(S.region.join(', '))}</div><div>Bolečina</div><div>${S.nprs}/10, ${esc(S.onset)}</div><div>Cilj</div><div>${esc(S.goal)}</div>${[...GENERAL,...SPECIAL].map(g=>`<div>${g.q}</div><div>${(S.yn[g.k]||'-').toUpperCase()}${S.ynDet[g.k]?' - '+esc(S.ynDet[g.k]):''}</div>`).join('')}<div>Zdravila</div><div>${esc(S.meds)}</div><div>Alergije</div><div>${esc(S.allergy)}</div><div>Operacije</div><div>${esc(S.surgery)}</div><div>Varnostni znaki</div><div>${S.flags.length?S.flags.map(i=>FLAGS[i]).join('; '):'ni označenih'}</div></div><p><i>Izjava o resničnosti podatkov potrjena.</i></p>`; sig=S.sig.d2; }
-  else if(p.live&&d.k==='d3'){ body=`<div class="ans">${Object.keys(CLBL).map(k=>`<div>${CLBL[k]}</div><div>${k==='doc'?'zakonska podlaga':S.c[k]?'SOGLAŠAM':'NE SOGLAŠAM'}</div>`).join('')}</div>`; sig=S.sig.d3; }
+const sigImg=s=>s?`<img src="${s}" alt="Podpis" style="height:60px">`:'<span style="color:#999">(podpis iz demo podatkov)</span>';
+async function openPdf(p,i){ const d=p.docs[i]; let body='',sigs='',no=d.t;
+  if(p.live&&d.k==='d1'){
+    body=`<h4>1. Osnovni podatki</h4><div class="ans">${FIELDS.map(f=>`<div>${f.label}</div><div>${esc(S[f.k])||'-'}</div>`).join('')}</div>
+      <h4>2. Razlog za obisk</h4><div class="ans"><div>Glavna težava</div><div>${esc(S.tezava)}</div><div>Trajanje</div><div>${esc(S.trajanje)}</div><div>Začetek</div><div>${esc(S.zacetek)}</div></div>
+      <h4>3.-4. Diagnostika, splošno zdravje in varnostni podatki</h4><table><thead><tr><th>Vprašanje</th><th>Odgovor</th><th>Pojasnilo</th></tr></thead><tbody>${YN.filter(vis).map(b=>`<tr class="${hit(b)?'hit':''}"><td>${b.q}</td><td><b>${(S.yn[b.k]||'-').toUpperCase()}</b></td><td>${esc(S.det[b.k]||'')}</td></tr>`).join('')}</tbody></table>
+      <h4>5. Potrditev podatkov</h4><p>Potrjujem, da so navedeni podatki po mojem najboljšem vedenju točni in popolni. Fizioterapevta bom obvestil/-a o pomembnih spremembah zdravstvenega stanja, morebitni nosečnosti, spremembah pri jemanju zdravil in drugih okoliščinah, ki bi lahko vplivale na varnost obravnave.</p>
+      <div class="ans"><div>Kraj in datum</div><div>${KRAJ}, ${fS(d.at)}</div>${S.vImenu?`<div>Izpolnila oseba v imenu pacienta</div><div>${esc(S.zastopnik)}</div>`:''}</div>`;
+    sigs=`<div class="sg"><div>${sigImg(S.sig.d1)}<small>Podpis pacienta</small></div></div>`; }
+  else if(d.k==='p2'||(!p.live&&d.both)){
+    body=`<h4>Podatki o pacientu in obravnavi</h4><div class="ans"><div>Ime in priimek</div><div>${esc(p.name)}</div><div>Datum rojstva</div><div>${esc(p.born)}</div><div>Razlog / področje obravnave</div><div>${esc(p.live?S.podrocje:'Desna rama - utesnitev')}</div></div><h4>Izjava pacienta</h4>${stmtHTML(false)}<div class="ans"><div>Kraj in datum</div><div>${KRAJ}, ${fS(d.at)}</div></div>`;
+    sigs=`<div class="sg"><div>${sigImg(p.live?S.sig.p2:null)}<small>Podpis pacienta</small></div><div>${sigImg(p.live?S.sig.p2m:null)}<small>Podpis izvajalca - Matej Ipavec</small></div></div>`; }
+  else if(p.live&&d.k==='d3'){ body=`<div class="ans">${Object.keys(CLBL).map(k=>`<div>${CLBL[k]}</div><div>${k==='doc'?'zakonska podlaga':S.c[k]?'SOGLAŠAM':'NE SOGLAŠAM'}</div>`).join('')}</div>`; sigs=`<div class="sg"><div>${sigImg(S.sig.d3)}<small>Podpis pacienta</small></div></div>`; }
   else if(d.find){ const f=p.live?findings[d.fi]:{title:'Prvi pregled - desna rama',tx:['Manualna terapija','Terapevtske vaje'],note:'Bolečina pri dvigu roke 60-120 stopinj, pozitiven test utesnitve. Načrt: 4 obravnave, domači program.'}; body=`<div class="ans"><div>Povzetek</div><div>${esc(f.title)}</div><div>Izvedeno</div><div>${esc(f.tx.join(', ')||'-')}</div></div><p>${esc(f.note||'')}</p>${f.file?`<p>Priloga: ${esc(f.file)}</p>`:''}<p><i>Zapisal: Matej Ipavec</i></p>`; }
-  else body='<p>(Demo vsebina podpisanega dokumenta.)</p>';
+  else { body='<p>(Demo vsebina podpisanega dokumenta.)</p>'; sigs=`<div class="sg"><div>${sigImg(null)}<small>Podpis pacienta</small></div></div>`; }
   const h=await sha(p.name+d.t+d.at.toISOString()+body);
-  document.getElementById('modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="paper"><button type="button" class="btnH" id="mClose" style="float:right">Zapri</button><div class="hdr"><span>Fizioterapija Ipavec - Neubergerjeva 3, Ljubljana</span><span>PDF</span></div><h2>${d.t}</h2><div style="color:#666;margin-bottom:10px">Pacient: ${esc(p.name)}, roj. ${new Date(p.born).toLocaleDateString('sl-SI')}</div>${body}
-    ${d.find?'':`<div style="margin-top:14px">Podpis pacienta:</div><div style="height:70px;border-bottom:1px solid #999">${sig?`<img src="${sig}" alt="Podpis" style="height:70px">`:'<span style="color:#999">(podpis iz demo podatkov)</span>'}</div>`}
-    <div class="audit">REVIZIJSKA SLED<br>Podpisano: ${d.at.toISOString()}<br>Različica besedila: ${d.v}<br>Kanal: osebna povezava, poslana na ${esc(p.email)}<br>Naprava: iPhone / Safari (demo)<br>SHA-256: ${h}</div></div></div>`;
+  document.getElementById('modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="paper"><button type="button" class="btnH" id="mClose" style="float:right">Zapri</button>${PH(no)}<h2>${d.t.replace(/ 0\d$/,'')}</h2><div style="color:#666;margin-bottom:8px">Pacient: ${esc(p.name)}, roj. ${esc(p.born)}</div>${body}${sigs}
+    <div class="audit">REVIZIJSKA SLED<br>Podpisano: ${d.at.toISOString()}<br>Različica besedila: ${d.v}<br>Kanal: ${d.k==='p2'||d.both?'tablica v ordinaciji, podpis pacienta in izvajalca':'osebna povezava, poslana na '+esc(p.email)}<br>Naprava: ${d.k==='p2'||d.both?'iPad / Safari (demo)':'iPhone / Safari (demo)'}<br>SHA-256: ${h}</div>${PF}</div></div>`;
   document.getElementById('mClose').onclick=closeM; document.getElementById('mdl').onclick=e=>{ if(e.target.id==='mdl') closeM(); }; }
 function closeM(){ document.getElementById('modalRoot').innerHTML=''; }
 addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
@@ -751,22 +942,22 @@ addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
 /* ===================== OPOMNIKI ===================== */
 const LEADS=[['14','2 tedna prej'],['5','5 dni prej'],['2','2 dni prej'],['0.3','Isti dan']]; let lead='14', msgK='m1';
 const MSGS={
- m1:{l:'Ob rezervaciji',t:`Zadeva: Pred najinim prvim terminom - 7 minut zate\n\nPozdravljena, Ana!\n\nHvala za rezervacijo. Vidiva se v sredo, 9. 12., ob 17:00 na Neubergerjevi 3.\n\nDa bo najin čas namenjen tebi in ne papirjem, te prosim, da pred prihodom na telefonu izpolniš in podpišeš tri kratke dokumente (približno 7 minut):\n\n[Izpolni dokumente]\n\nPovezava je osebna in deluje do termina.\n\nLep pozdrav,\nMatej`},
- m2:{l:'3 dni prej',t:`Zadeva: Še 3 dni do termina\n\nŽivjo Ana,\n\ndokumenti za najin termin (sreda ob 17:00) še niso oddani. Vzame ti 7 minut, nadaljuješ lahko tam, kjer si ostala:\n\n[Nadaljuj]\n\nHvala, Matej`},
- m3:{l:'1 dan prej (SMS)',t:`Ana, jutri ob 17:00 se vidiva na Neubergerjevi 3. Prosim, pred prihodom izpolni dokumente (7 min): [povezava]. Hvala, Matej\n\n(SMS namenoma brez zdravstvenih podrobnosti.)`},
- m4:{l:'Mateju 2 h prej',t:`Ana Novak (danes 17:00) ni oddala dokumentov.\nPovezave ni odprla.\nPredlog: ob prihodu ji daj tablico ali jo pokliči: 041 000 111.`},
- m5:{l:'Vračajoči - 1x letno',t:`Zadeva: Je kaj novega?\n\nŽivjo Petra,\n\nveseli me, da se spet vidiva. Ker je od tvojega vprašalnika minilo leto dni, te prosim le za kratko potrditev (1 minuta): je kaj novega pri zdravju, zdravilih ali poškodbah?\n\n[Potrdi ali dopolni]\n\nMatej`}};
+ m1:{l:'Ob rezervaciji',t:`Zadeva: Pred prvim terminom - 10 minut za vas\n\nPozdravljeni, Ana,\n\nhvala za rezervacijo. Vidiva se v sredo, 9. 12., ob 17:00 na Neubergerjevi ulici 3.\n\nDa bo najin čas namenjen vam in ne papirjem, vas prosim, da pred prihodom izpolnite sprejemni vprašalnik in preberete privolitev v obravnavo. Vzame približno 10 minut, deluje tudi na telefonu:\n\n[Izpolni dokumente]\n\nPovezava je osebna in deluje do termina. Privolitev podpiševa skupaj na terminu.\n\nLep pozdrav,\nMatej Ipavec\nFizioterapija Ipavec`},
+ m2:{l:'3 dni prej',t:`Zadeva: Še 3 dni do termina\n\nPozdravljeni, Ana,\n\nvprašalnik za najin termin (sreda ob 17:00) še ni oddan. Vzame približno 10 minut, nadaljujete lahko tam, kjer ste ostali:\n\n[Nadaljuj]\n\nHvala in lep pozdrav,\nMatej`},
+ m3:{l:'1 dan prej (SMS)',t:`Fizioterapija Ipavec: jutri ob 17:00 se vidiva na Neubergerjevi 3. Prosim, pred prihodom izpolnite vprašalnik (10 min): [povezava]. Matej\n\n(SMS namenoma brez zdravstvenih podrobnosti.)`},
+ m4:{l:'Mateju 2 h prej',t:`Ana Novak (danes 17:00) ni oddala vprašalnika.\nPovezave ni odprla.\nPredlog: ob prihodu ji daj tablico ali jo pokliči: 041 000 111.`},
+ m5:{l:'Vračajoči - 1x letno',t:`Zadeva: Je kaj novega pri zdravju?\n\nPozdravljeni, Petra,\n\nveseli me, da se spet vidiva. Ker je od vašega vprašalnika minilo leto dni, vas prosim le za kratko potrditev (1 minuta): je kaj novega pri zdravju, zdravilih ali poškodbah?\n\n[Potrdi ali dopolni]\n\nLep pozdrav,\nMatej`}};
 function remRender(){
   document.getElementById('leadSeg').innerHTML=LEADS.map(l=>`<button type="button" class="${lead===l[0]?'on':''}" data-lead="${l[0]}">${l[1]}</button>`).join('');
-  const L=+lead, ev=[{w:'Ob rezervaciji',b:'Povabilo na dokumente',s:'Mail z osebno povezavo.'},{w:'3 dni prej',b:'Opomnik po mailu',s:'Samo če dokumenti niso oddani.',skip:L<3},{w:'1 dan prej',b:'Opomnik po SMS',s:'Samo če niso oddani. Setmore isti čas pošlje svoj opomnik za termin.',skip:L<1},{w:'2 uri prej',b:'Opozorilo Mateju',s:'Seznam pacientov brez dokumentov.',alarm:1},{w:'Termin',b:'Tablica v ordinaciji',s:'Če še vedno manjka: isti obrazec na tablici (QR koda).'},{w:'Čez 12 mesecev',b:'Letna potrditev',s:'Vračajoči pacient potrdi le "kaj je novega".'}];
+  const L=+lead, ev=[{w:'Ob rezervaciji',b:'Povabilo na dokumente',s:'Mail z osebno povezavo.'},{w:'3 dni prej',b:'Opomnik po mailu',s:'Samo če vprašalnik ni oddan.',skip:L<3},{w:'1 dan prej',b:'Opomnik po SMS',s:'Samo če ni oddan. Setmore isti čas pošlje svoj opomnik za termin.',skip:L<1},{w:'2 uri prej',b:'Opozorilo Mateju',s:'Seznam pacientov brez vprašalnika.',alarm:1},{w:'Termin',b:'Tablica v ordinaciji',s:'Podpis privolitve (pacient in Matej). Če vprašalnik še manjka, ga pacient izpolni tukaj.'},{w:'Čez 12 mesecev',b:'Letna potrditev',s:'Vračajoči pacient potrdi le "kaj je novega".'}];
   document.getElementById('lane').innerHTML=ev.map(e=>`<div class="ev ${e.skip?'skip':''} ${e.alarm?'alarm':''}"><span class="w">${e.w}</span><b>${e.b}${e.skip?' - preskočeno':''}</b><span style="font-size:14px;color:var(--hub-muted)">${e.s}</span></div>`).join('');
   document.getElementById('msgSeg').innerHTML=Object.keys(MSGS).map(k=>`<button type="button" class="${msgK===k?'on':''}" data-msg="${k}">${MSGS[k].l}</button>`).join('');
   document.getElementById('msgBox').textContent=MSGS[msgK].t; }
 document.getElementById('v-opomniki').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.lead){ lead=b.dataset.lead; remRender(); }
   if(b.dataset.msg){ msgK=b.dataset.msg; remRender(); document.getElementById('copyOk').textContent=''; }
-  if(b.id==='copyMsg'){ const ok=document.getElementById('copyOk'); const sel=()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById('msgBox')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); ok.textContent='Označeno - kopiraj s Cmd+C.'; };
-    try{ navigator.clipboard.writeText(MSGS[msgK].t).then(()=>ok.textContent='Kopirano.').catch(sel); }catch(err){ sel(); } } });
+  if(b.id==='copyMsg'){ const ok=document.getElementById('copyOk'); const selA=()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById('msgBox')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); ok.textContent='Označeno - kopiraj s Cmd+C.'; };
+    try{ navigator.clipboard.writeText(MSGS[msgK].t).then(()=>ok.textContent='Kopirano.').catch(selA); }catch(err){ selA(); } } });
 
 /* ===================== ROUTER ===================== */
 const VIEWS=['portal','crm','opomniki','gradnja'];
